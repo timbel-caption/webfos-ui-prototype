@@ -3,7 +3,9 @@ import './mocks/fetchMock'
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+// [프로토타입] GitHub Pages(정적 호스팅) 서브경로에서 새로고침/딥링크 404 를 피하기 위해
+// HashRouter 사용. 라우팅이 URL 해시(#)로 처리되어 서버 설정 없이도 동작한다.
+import { HashRouter } from 'react-router-dom'
 import { ThemeProvider } from './contexts/ThemeContext'
 import { AuthProvider } from './contexts/AuthContext'
 import { ToastProvider } from './components/UserView/Toast'
@@ -21,13 +23,13 @@ sessionStorage.setItem('client-active-user', 'admin-1')
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ThemeProvider>
-      <BrowserRouter>
+      <HashRouter>
         <AuthProvider>
           <ToastProvider>
             <App />
           </ToastProvider>
         </AuthProvider>
-      </BrowserRouter>
+      </HashRouter>
     </ThemeProvider>
   </StrictMode>,
 )
