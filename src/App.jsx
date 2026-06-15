@@ -30,6 +30,7 @@ import NotificationSettingsPage from './pages/NotificationSettingsPage'
 import AgentVersionsPage from './pages/AgentVersionsPage'
 import DeveloperTestPage from './pages/DeveloperTestPage'
 import NoticeManagementPage from './pages/NoticeManagementPage'
+import UpdatesPage from './pages/UpdatesPage'
 import ChannelRoomLayout from './pages/ChannelRoomLayout'
 import ChannelWaitingRoomPage from './pages/ChannelWaitingRoomPage'
 import ChannelWorkPage from './pages/ChannelWorkPage'
@@ -80,6 +81,7 @@ function App() {
               <Routes>
                 <Route path="/" element={<RootRedirect />} />
                 <Route path="/dashboard" element={<UserDashboardPage />} />
+                <Route path="/updates" element={<UpdatesPage />} />
                 <Route path="/schedule/apply" element={<ScheduleApplyPage />} />
                 <Route path="/schedule/history" element={<ScheduleHistoryPage />} />
                 <Route element={<RequireRole roles={['admin', 'student']} />}>
