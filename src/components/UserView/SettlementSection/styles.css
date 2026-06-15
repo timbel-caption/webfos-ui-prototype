@@ -1,0 +1,90 @@
+.settlement-section {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ss-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ss-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.ss-note {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* Table */
+.ss-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ss-table thead th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.ss-th-num {
+  text-align: right;
+}
+
+.ss-table tbody td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ss-td-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.ss-td-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ss-td-amount {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.ss-row-empty td {
+  color: var(--text-tertiary);
+}
+
+.ss-row-empty .ss-td-amount {
+  color: var(--text-tertiary);
+  font-weight: 500;
+}

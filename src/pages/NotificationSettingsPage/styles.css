@@ -1,0 +1,48 @@
+.notif-settings-page {
+  padding: 20px;
+  color: var(--text-primary);
+}
+.page-title { font-size: 18px; margin: 0 0 16px; }
+
+.notif-section {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.notif-section h3 { margin: 0 0 8px; font-size: 14px; }
+.notif-section .hint { color: var(--text-secondary); font-size: 13px; margin: 0 0 12px; }
+
+.recipient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.recipient-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.level-channels-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.level-channels-table th,
+.level-channels-table td {
+  text-align: left;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.level-channels-table th { background: var(--bg-tertiary); color: var(--text-secondary); font-weight: 500; }
+.level-channels-table td:not(:first-child) { text-align: center; }
+.level-sub { color: var(--text-tertiary); font-size: 12px; }
+
+.section-actions { display: flex; gap: 8px; }
+.empty { color: var(--text-tertiary); padding: 8px; }

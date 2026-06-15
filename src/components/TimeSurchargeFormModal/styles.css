@@ -1,0 +1,42 @@
+.surcharge-form-modal {
+  max-width: 480px;
+}
+
+.surcharge-form-modal .form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.surcharge-form-modal .form-row .form-field {
+  flex: 1;
+}
+
+.surcharge-form-modal select {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.surcharge-form-modal select:focus {
+  border-color: var(--accent);
+}
+
+.checkbox-field label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkbox-field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}

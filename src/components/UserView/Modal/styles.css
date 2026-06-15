@@ -1,0 +1,112 @@
+.uv-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: uvModalOverlayIn 0.15s ease-out;
+}
+
+.uv-modal-overlay.closing {
+  animation: uvModalOverlayOut 0.12s ease-in forwards;
+}
+
+.uv-modal-container {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  min-width: 360px;
+  max-width: 480px;
+  width: 100%;
+  animation: uvModalSlideIn 0.15s ease-out;
+}
+
+.uv-modal-overlay.closing .uv-modal-container {
+  animation: uvModalSlideOut 0.12s ease-in forwards;
+}
+
+.uv-modal-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.uv-modal-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.uv-modal-body {
+  padding: 16px 24px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.uv-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 24px 20px;
+}
+
+.uv-modal-btn {
+  padding: 6px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border-default);
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.uv-modal-btn-cancel {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.uv-modal-btn-cancel:hover {
+  background: var(--bg-hover);
+}
+
+.uv-modal-btn-confirm {
+  background: var(--accent-blue);
+  color: var(--text-inverse);
+  border-color: var(--accent-blue);
+}
+
+.uv-modal-btn-confirm:hover {
+  background: var(--accent-blue-hover);
+  border-color: var(--accent-blue-hover);
+}
+
+.uv-modal-btn-confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.uv-modal-wide {
+  max-width: 600px;
+}
+
+@keyframes uvModalOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes uvModalOverlayOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes uvModalSlideIn {
+  from { opacity: 0; transform: scale(0.96) translateY(-8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes uvModalSlideOut {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.96) translateY(-8px); }
+}

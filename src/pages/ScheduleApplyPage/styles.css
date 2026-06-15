@@ -1,0 +1,209 @@
+.uv-schedule-apply-page {
+  padding: 24px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.uv-page-header {
+  margin-bottom: 24px;
+}
+
+.uv-page-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+}
+
+.uv-page-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.uv-filter-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  border: 1px solid var(--border-default);
+}
+
+.uv-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.uv-filter-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.uv-filter-select,
+.uv-filter-input {
+  padding: 6px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.uv-filter-select:focus,
+.uv-filter-input:focus {
+  border-color: var(--accent-blue);
+}
+
+.uv-filter-date-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uv-filter-date-sep {
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.uv-date-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Date presets */
+.uv-date-presets {
+  display: flex;
+  gap: 6px;
+}
+
+.uv-date-preset-btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.uv-date-preset-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.uv-date-preset-btn.active {
+  background: var(--accent-blue);
+  color: var(--text-inverse);
+  border-color: var(--accent-blue);
+}
+
+/* Refresh button */
+.uv-refresh-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+  margin-left: auto;
+}
+
+.uv-refresh-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.uv-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Status badges */
+.uv-status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.uv-status-badge.uv-status-scheduled {
+  background: var(--accent-blue-bg);
+  color: var(--accent-blue);
+}
+
+.uv-status-badge.uv-status-onair {
+  background: var(--status-green-bg);
+  color: var(--status-green);
+}
+
+.uv-status-badge.uv-status-completed {
+  background: var(--bg-hover);
+  color: var(--text-tertiary);
+}
+
+/* Apply button */
+.uv-apply-btn {
+  padding: 4px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent-blue);
+  color: var(--text-inverse);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.uv-apply-btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.uv-apply-btn.disabled {
+  background: var(--bg-hover);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+}
+
+/* 프로그램명 셀 */
+.uv-program-name-cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  font-size: 15px;
+  max-width: 220px;
+}
+
+/* Error banner */
+.uv-error-banner {
+  padding: 10px 16px;
+  background: var(--status-red-bg);
+  border: none;
+  border-left: 3px solid var(--status-red);
+  border-radius: var(--radius-sm);
+  color: var(--status-red);
+  font-size: 13px;
+  margin-bottom: 16px;
+}

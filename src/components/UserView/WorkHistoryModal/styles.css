@@ -1,0 +1,252 @@
+/* ── WorkHistoryModal 전용 스타일 (wh- 접두) ── */
+
+/* 오버레이: uv-modal-overlay 재사용, 여기선 추가 조정 없음 */
+.wh-overlay {
+  z-index: 1100; /* Modal(1000)보다 위 */
+}
+
+/* 컨테이너 override: 가로형 넓은 모달 */
+.wh-modal-container {
+  width: 90vw;
+  max-width: 1000px;
+  min-width: 600px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 헤더: 제목 + X 버튼 나란히 */
+.wh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wh-close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 0 4px;
+  transition: color 0.15s;
+}
+
+.wh-close-btn:hover {
+  color: var(--text-primary);
+}
+
+/* 필터바 */
+.wh-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 24px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.wh-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wh-filter-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.wh-filter-input {
+  font-size: 13px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--input-bg, var(--bg-secondary));
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.wh-filter-input:focus {
+  border-color: var(--accent);
+}
+
+.wh-date-input {
+  width: 130px;
+}
+
+.wh-date-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wh-date-sep {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* 바디: 2컬럼 레이아웃 */
+.wh-body {
+  display: flex;
+  gap: 0;
+  flex: 1;
+  overflow: hidden;
+  padding: 0 !important; /* uv-modal-body padding 제거 */
+  min-height: 0;
+}
+
+/* 좌측: 스케쥴 목록 */
+.wh-left {
+  display: flex;
+  flex-direction: column;
+  width: 42%;
+  min-width: 220px;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.wh-schedule-row {
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+  flex-shrink: 0;
+}
+
+.wh-schedule-row:hover {
+  background: var(--bg-hover);
+}
+
+.wh-schedule-row.selected {
+  background: var(--accent-bg);
+}
+
+.wh-schedule-name {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wh-schedule-meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wh-meta-sep {
+  color: var(--border);
+}
+
+/* 스케쥴 목록 스크롤 영역 */
+.wh-left > .wh-schedule-row,
+.wh-left > .wh-error,
+.wh-left > .wh-loading,
+.wh-left > .wh-empty {
+  /* 리스트 행들은 flex child로 자연스럽게 쌓임 */
+}
+
+/* 목록 스크롤 래퍼 — 목록 자체만 스크롤 */
+.wh-left {
+  overflow-y: auto;
+}
+
+/* 페이지네이션은 하단 고정 */
+.wh-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--bg-primary);
+  position: sticky;
+  bottom: 0;
+}
+
+.wh-page-btn {
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.wh-page-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.wh-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wh-page-info {
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-width: 50px;
+  text-align: center;
+}
+
+/* 우측: caption preview */
+.wh-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px 16px;
+}
+
+.wh-caption-list {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.wh-caption-line {
+  white-space: pre-wrap;
+  word-break: break-all;
+  padding: 1px 0;
+}
+
+.wh-caption-placeholder {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  text-align: center;
+  margin: auto;
+}
+
+.wh-caption-warning {
+  font-size: 12px;
+  color: var(--warning, #d97706);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* 공통 상태 메시지 */
+.wh-loading,
+.wh-empty,
+.wh-error {
+  font-size: 13px;
+  padding: 12px 14px;
+  color: var(--text-tertiary);
+}
+
+.wh-error {
+  color: var(--error, #dc2626);
+}

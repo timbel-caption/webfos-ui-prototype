@@ -1,0 +1,69 @@
+.uv-phrases-content { overflow-x: hidden; }
+
+.uv-phrases-search {
+  width: 100%; padding: 6px 8px 6px 28px; margin-bottom: 10px;
+  font-size: 13px; border: 1px solid var(--border-default); border-radius: var(--radius-sm);
+  background: var(--bg-secondary); color: var(--text-primary); outline: none;
+  box-sizing: border-box;
+}
+.uv-phrases-search:focus { border-color: var(--accent-blue); }
+.uv-phrases-search-wrap {
+  position: relative;
+}
+.uv-phrases-search-icon {
+  position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+  font-size: 13px; color: var(--text-tertiary); pointer-events: none;
+}
+
+.uv-phrases-header-row {
+  display: flex; align-items: center; gap: 8px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 8px;
+}
+.uv-phrases-col-label { flex: 1; font-size: 12px; font-weight: 600; color: var(--text-tertiary); }
+.uv-phrases-col-action { width: 28px; }
+
+.uv-phrases-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; }
+
+.uv-phrases-row { display: flex; align-items: center; gap: 8px; }
+
+.uv-phrases-input {
+  flex: 1; min-width: 0; padding: 5px 8px; font-size: 13px;
+  border: 1px solid var(--border-default); border-radius: var(--radius-sm);
+  background: var(--bg-secondary); color: var(--text-primary); outline: none;
+  box-sizing: border-box;
+}
+.uv-phrases-input:focus { border-color: var(--accent-blue); }
+
+.uv-phrases-arrow { font-size: 13px; color: var(--text-tertiary); flex-shrink: 0; }
+
+.uv-phrases-delete-btn {
+  width: 28px; height: 28px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border-default); border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-tertiary);
+  cursor: pointer; font-size: 12px;
+}
+.uv-phrases-delete-btn:hover { background: #fef2f2; color: #dc2626; border-color: #f87171; }
+
+.uv-phrases-toolbar {
+  display: flex; gap: 8px; margin-bottom: 10px;
+}
+
+.uv-phrases-add-btn {
+  flex: 1; padding: 6px;
+  font-size: 13px; font-weight: 500;
+  border: 1px dashed var(--border-default); border-radius: var(--radius-sm);
+  background: transparent; color: var(--text-secondary); cursor: pointer;
+}
+.uv-phrases-add-btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+
+.uv-phrases-io-btn {
+  flex: 1; padding: 6px;
+  font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border-default); border-radius: var(--radius-sm);
+  background: var(--bg-secondary); color: var(--text-primary); cursor: pointer;
+}
+.uv-phrases-io-btn:hover {
+  background: var(--bg-hover); border-color: var(--border-strong);
+}

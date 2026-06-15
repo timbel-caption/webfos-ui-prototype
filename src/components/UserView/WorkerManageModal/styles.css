@@ -1,0 +1,161 @@
+.wm-modal {
+  min-width: 420px;
+  max-width: 520px;
+}
+
+.wm-body {
+  padding: 0 24px 8px;
+}
+
+.wm-section {
+  padding: 14px 0;
+}
+
+.wm-section + .wm-section {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.wm-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wm-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.wm-slot-list,
+.wm-waiting-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wm-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-blue-bg);
+  border: 1px solid var(--accent-blue-bg);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.wm-slot-empty {
+  background: transparent;
+  border: 1px dashed var(--border-default);
+  color: var(--text-tertiary);
+  justify-content: center;
+}
+
+.wm-waiting-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.wm-name {
+  font-weight: 500;
+}
+
+.wm-role {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.wm-role-admin {
+  background: var(--status-yellow-bg);
+  color: var(--status-yellow);
+}
+
+.wm-role-worker {
+  background: var(--status-green-bg);
+  color: var(--status-green);
+}
+
+.wm-me {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.wm-placeholder {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+.wm-empty {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 4px 4px 0;
+}
+
+.wm-promote-btn,
+.wm-demote-btn {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s, opacity 0.1s;
+}
+
+.wm-promote-btn {
+  background: var(--accent-blue);
+  color: var(--text-inverse);
+  border: 1px solid var(--accent-blue);
+}
+
+.wm-promote-btn:hover:not(:disabled) {
+  background: var(--accent-blue-hover);
+  border-color: var(--accent-blue-hover);
+}
+
+.wm-promote-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wm-demote-btn {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+
+.wm-demote-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.wm-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--status-yellow);
+  background: var(--status-yellow-bg);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}

@@ -1,0 +1,44 @@
+{
+  "name": "webfos-client-prototype",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
+    "@fullcalendar/core": "^6.1.20",
+    "@fullcalendar/daygrid": "^6.1.20",
+    "@fullcalendar/interaction": "^6.1.20",
+    "@fullcalendar/react": "^6.1.20",
+    "@fullcalendar/timegrid": "^6.1.20",
+    "@tanstack/react-table": "^8.21.3",
+    "@uiw/react-md-editor": "^4.1.1",
+    "exceljs": "^4.4.0",
+    "hls.js": "^1.6.15",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-mosaic-component": "^7.0.0-beta0",
+    "react-router-dom": "^7.13.1",
+    "react-window": "^2.2.7",
+    "recharts": "^3.8.1",
+    "socket.io-client": "^4.7.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "vite": "^7.3.1"
+  }
+}

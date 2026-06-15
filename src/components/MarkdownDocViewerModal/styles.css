@@ -1,0 +1,63 @@
+.markdown-doc-viewer-modal {
+  max-width: 900px;
+  width: 95vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.markdown-doc-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.markdown-doc-viewer-header .modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.markdown-doc-viewer-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.markdown-doc-viewer-close:hover {
+  color: var(--text-primary);
+}
+
+.markdown-doc-viewer-body {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+  background: var(--bg-primary);
+}
+
+.markdown-doc-viewer-body .wmde-markdown {
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.markdown-doc-viewer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.markdown-doc-viewer-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}

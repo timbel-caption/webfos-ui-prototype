@@ -1,0 +1,68 @@
+.user-detail-page {
+  padding: 24px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.udp-back-btn {
+  align-self: flex-start;
+  padding: 4px 10px;
+  margin-bottom: 8px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.udp-back-btn:hover {
+  background: var(--bg-hover);
+}
+
+.udp-error-banner {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  background: var(--error-bg);
+  color: var(--error);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.udp-info-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  gap: 8px 24px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.udp-info-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.udp-info-label {
+  min-width: 96px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.udp-info-value {
+  color: var(--text-primary);
+}
+
+.udp-tab-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}

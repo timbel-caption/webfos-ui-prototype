@@ -1,0 +1,50 @@
+.ca-health-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 6px 20px;
+  border-bottom: 1px solid var(--border, #2a2a2a);
+  background: var(--bg-secondary, #161616);
+  font-size: 12px;
+  color: var(--text-secondary, #c0c0c0);
+  flex-shrink: 0;
+}
+.ca-health-sum-item { display: inline-flex; align-items: center; gap: 6px; }
+.ca-health-sum-item.emergency { color: #ef4444; font-weight: 600; }
+.ca-health-sum-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--text-tertiary, #888);
+}
+.ca-health-sum-dot.ok   { background: var(--success, #22c55e); }
+.ca-health-sum-dot.warn { background: #f59e0b; }
+.ca-health-sum-dot.bad  { background: #ef4444; }
+.ca-health-sum-dot.off  { background: var(--text-tertiary, #888); }
+
+.ca-health-sum-metrics { display: inline-flex; gap: 10px; margin-left: auto; }
+.ca-health-sum-metric { font-variant-numeric: tabular-nums; }
+.ca-health-sum-metric.warning  { color: #f59e0b; }
+.ca-health-sum-metric.critical { color: #ef4444; font-weight: 600; }
+
+.ca-health-sum-msg { color: var(--text-tertiary, #888); font-size: 12px; }
+.ca-health-sum-msg.error { color: #ef4444; }
+
+.ca-source-selector { display: inline-flex; gap: 4px; }
+.ca-source-btn {
+  padding: 3px 10px;
+  font-size: 11px;
+  border-radius: var(--radius-sm, 4px);
+  border: 1px solid var(--border, #2a2a2a);
+  background: transparent;
+  color: var(--text-secondary, #c0c0c0);
+  cursor: pointer;
+}
+.ca-source-btn.active {
+  background: var(--accent, #3b82f6);
+  border-color: var(--accent, #3b82f6);
+  color: #fff;
+}
+.ca-source-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

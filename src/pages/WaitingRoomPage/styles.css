@@ -1,0 +1,4499 @@
+.wrm-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.wrm-header {
+  padding: 20px 24px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wrm-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.wrm-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.wrm-sidebar-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.wrm-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Left panel: channel list */
+.wrm-channel-list {
+  width: 260px;
+  flex: 0 0 260px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  transition:
+    width 0.18s ease,
+    flex-basis 0.18s ease;
+  overflow: hidden;
+}
+.wrm-channel-list.collapsed {
+  width: 0;
+  flex-basis: 0;
+  border-right: 0;
+}
+
+.wrm-panel-title {
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wrm-loading {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+
+.wrm-channels {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+/* 채널 항목 — button → div 로 변경. 내부에 [채널 선택 버튼] + [메인/백업 picker] 두 영역. */
+.wrm-channel-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+.wrm-channel-item:hover {
+  background: var(--bg-hover);
+}
+
+.wrm-channel-item.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+/* 채널 선택 (전체 항목의 좌측 영역) — 채널명/dot/카운트 클릭 영역. */
+.wrm-channel-main-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 4px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* 메인/백업 source 선택 picker — 우측 작은 두 pill. */
+.wrm-channel-source-picker {
+  display: inline-flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.wrm-channel-source-btn {
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
+}
+.wrm-channel-source-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.wrm-channel-source-btn.main.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.wrm-channel-source-btn.backup.active {
+  color: var(--warning);
+  border-color: var(--warning);
+  background: var(--warning-bg);
+}
+.wrm-channel-source-btn.disabled,
+.wrm-channel-source-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wrm-channel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.wrm-channel-dot + .wrm-channel-dot {
+  margin-left: -4px;
+}
+
+.wrm-channel-dot.active {
+  background: var(--success, #22c55e);
+}
+
+.wrm-channel-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wrm-channel-count {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Right panel: detail.
+   상단 (헤더·요약바·일정바·비디오) 은 flex-shrink:0 으로 고정.
+   하단 AgentMonitorPanel 만 wrm-agent-panel-scroll 컨테이너 안에서 자체 스크롤. */
+.wrm-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.wrm-agent-panel-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.wrm-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+.wrm-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.wrm-detail-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 채널 상세 헤더 — 이전 페이지로 돌아가는 ◀ 버튼 */
+.wrm-detail-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex: none;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.wrm-detail-back-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.wrm-detail-back-btn:active {
+  transform: scale(0.96);
+}
+
+/* .wrm-chat-btn 은 헤더에서 제거됨 — 우측하단 floating FAB(.wrm-chat-fab) 로 이동.
+   기존 inline 버튼 클래스는 다른 곳에서 안 쓰이므로 룰도 삭제. */
+
+/* 채팅 FAB — 화면 우측하단 고정 floating 버튼 (speed dial 진입점 톤).
+   채널 선택 + 채팅 모달 닫힌 상태에서만 노출. unread 시 우상단 카운트 배지. */
+.wrm-chat-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.18),
+    0 2px 4px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s;
+}
+.wrm-chat-fab:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.22),
+    0 3px 6px rgba(0, 0, 0, 0.14);
+}
+.wrm-chat-fab:active {
+  transform: scale(0.98);
+}
+.wrm-chat-fab.has-unread {
+  /* unread 시 미세한 pulse 효과 — 시선 유도 */
+  animation: wrm-chat-fab-pulse 1.6s ease-in-out infinite;
+}
+@keyframes wrm-chat-fab-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.18),
+      0 2px 4px rgba(0, 0, 0, 0.12),
+      0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.18),
+      0 2px 4px rgba(0, 0, 0, 0.12),
+      0 0 0 8px rgba(37, 99, 235, 0);
+  }
+}
+
+/* FAB 우상단 unread 카운트 배지 */
+.wrm-chat-fab-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background: var(--error, #ef4444);
+  color: white;
+  border: 2px solid var(--bg-primary);
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.wrm-ctrl-toggle-btn {
+  margin-left: auto;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.wrm-ctrl-toggle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wrm-detail-actions {
+  display: flex;
+  gap: 6px;
+  align-items: stretch; /* 모든 버튼/pill 이 같은 높이 — text/icon 만 center */
+  flex: 1;
+  min-width: 0;
+  margin-left: auto; /* 제목·채팅 뒤로 한 줄에 정렬 */
+}
+
+/* 자막미송출 fault pill — action bar 우측에 inline. AgentMonitorPanel 안의
+   fault bar 와 동일 톤. active 시 빨강 + 깜빡임으로 시선 유도. */
+.wrm-fault-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid transparent;
+  margin-left: 4px;
+  min-height: 28px;
+  line-height: 1;
+}
+.wrm-fault-pill em {
+  font-style: normal;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.wrm-fault-pill.active {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.35);
+  animation: wrm-fault-blink 1s infinite;
+}
+@keyframes wrm-fault-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.wrm-detail-action-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  /* 모든 토글/액션 버튼 통일 높이 — align-items: stretch 와 함께 일관성 보장 */
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* 우측 그룹 (원격제어/환경설정) — margin-left: auto 로 오른쪽 끝까지 push */
+.wrm-detail-action-btn.push-right {
+  margin-left: auto;
+}
+
+.wrm-detail-action-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wrm-detail-action-btn.on {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.wrm-detail-action-btn.on:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.wrm-detail-action-btn.emergency {
+  border-color: var(--error, #ef4444);
+  color: var(--error, #ef4444);
+}
+
+.wrm-detail-action-btn.emergency:hover:not(:disabled) {
+  background: var(--error, #ef4444);
+  color: white;
+}
+
+.wrm-detail-action-btn.emergency.on {
+  background: var(--error, #ef4444);
+  color: white;
+  border-color: var(--error, #ef4444);
+  animation: wrm-emergency-pulse 1.5s infinite;
+}
+
+/* 폐쇄자막 송출 감지 단독 토글 — LLM 모니터 sub-feature.
+   teal(#0d9488) 톤으로 다른 토글과 시각 분리. ON 시 펄스 없이 정적 표시. */
+.wrm-detail-action-btn.caption-broadcast {
+  border-color: #0d9488;
+  color: #0d9488;
+}
+
+.wrm-detail-action-btn.caption-broadcast:hover:not(:disabled) {
+  background: #0d9488;
+  color: white;
+}
+
+.wrm-detail-action-btn.caption-broadcast.on {
+  background: #0d9488;
+  color: white;
+  border-color: #0d9488;
+}
+
+/* 긴급 속보/특보 모니터링 단독 토글 — LLM 모니터 sub-feature.
+   자동송출과 시각 분리: 주황(amber)으로 "감지/경고" 느낌. ON 시 펄스 없이 정적 표시. */
+.wrm-detail-action-btn.breaking-news {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.wrm-detail-action-btn.breaking-news:hover:not(:disabled) {
+  background: #f59e0b;
+  color: white;
+}
+
+.wrm-detail-action-btn.breaking-news.on {
+  background: #f59e0b;
+  color: white;
+  border-color: #f59e0b;
+}
+
+/* 녹화 토글 — 자동송출과 색조 분리(red-600 vs red-500)하여 "REC" 의미 부여.
+   ON 시 자동송출과 동일하게 펄스로 진행 중임을 강조. */
+.wrm-detail-action-btn.recording {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.wrm-detail-action-btn.recording:hover:not(:disabled) {
+  background: #dc2626;
+  color: white;
+}
+
+.wrm-detail-action-btn.recording.on {
+  background: #dc2626;
+  color: white;
+  border-color: #dc2626;
+  animation: wrm-recording-pulse 1.5s infinite;
+}
+
+@keyframes wrm-recording-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0);
+  }
+}
+
+/* 녹화영상 (VOD 목록 + 재생) — cyan 으로 라이브 녹화 류와 시각 분리. */
+.wrm-detail-action-btn.media {
+  border-color: #06b6d4;
+  color: #06b6d4;
+}
+.wrm-detail-action-btn.media:hover:not(:disabled) {
+  background: #06b6d4;
+  color: white;
+}
+
+.wrm-detail-action-btn.remote {
+  border-color: #8b5cf6;
+  color: #8b5cf6;
+}
+
+.wrm-detail-action-btn.remote:hover:not(:disabled) {
+  background: #8b5cf6;
+  color: white;
+  border-color: #8b5cf6;
+}
+
+/* 작업시작 — 우측 그룹의 첫번째(push-right). "시작" 의미를 위해 녹색 톤. */
+.wrm-detail-action-btn.work-start {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.wrm-detail-action-btn.work-start:hover:not(:disabled) {
+  background: #16a34a;
+  color: white;
+  border-color: #16a34a;
+}
+
+.wrm-detail-action-btn.agent-monitor {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.wrm-detail-action-btn.agent-monitor:hover:not(:disabled) {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.wrm-detail-action-btn.config {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.wrm-detail-action-btn.config:hover:not(:disabled) {
+  background: #f59e0b;
+  color: white;
+  border-color: #f59e0b;
+}
+
+.wrm-detail-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wrm-error {
+  padding: 8px 20px;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--error);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Media row: video + participants side by side.
+   비디오는 640×360 고정이므로 row 자체도 shrink 되지 않게 (스크롤 컨테이너 안에서). */
+.wrm-media-row {
+  display: flex;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* Video panel */
+.wrm-video-panel {
+  padding: 16px 20px;
+  flex-shrink: 0;
+}
+
+/* Side panel: participants (left) + steno drafts (right) side by side */
+.wrm-side-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  border-left: 1px solid var(--border);
+}
+
+.wrm-side-panel > .wrm-participants-section {
+  flex: 1 1 50%;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.wrm-side-panel > .wrm-steno-drafts {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.wrm-side-panel > .wrm-steno-drafts .wrm-steno-card {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.wrm-video-container {
+  position: relative;
+  width: 640px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.wrm-video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wrm-video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 14px;
+}
+
+/* 채널 상세 비디오 위 음소거 토글 — 좌하단. ChannelWaitingRoomPage 의 .wr-mute-btn 와 동일 톤. */
+.wrm-mute-btn {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  border-radius: 4px;
+  color: white;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s;
+  z-index: 1;
+}
+.wrm-mute-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* 헤더의 현재 source 라벨 — 클릭 불가, 작고 약하게.
+   실제 변경은 좌측 채널 목록의 각 채널 항목에서. */
+.wrm-detail-source-label {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  color: var(--text-tertiary);
+  background: transparent;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+  cursor: help;
+  user-select: none;
+}
+.wrm-detail-source-label.main {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.wrm-detail-source-label.backup {
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+/* Schedule bar */
+.wrm-schedule-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.wrm-schedule-tabs {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.wrm-schedule-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--text-primary);
+  min-width: 0;
+  max-width: 50%;
+  text-align: left;
+}
+
+.wrm-schedule-tab:hover:not(:disabled) {
+  background: var(--bg-tertiary, rgba(255, 255, 255, 0.04));
+}
+
+.wrm-schedule-tab.active {
+  background: var(--bg-tertiary, rgba(255, 255, 255, 0.06));
+  border-bottom-color: var(--accent, #3b82f6);
+}
+
+.wrm-schedule-tab.on-air.active {
+  border-bottom-color: #ef4444;
+}
+
+.wrm-schedule-tab.next.active {
+  border-bottom-color: #3b82f6;
+}
+
+.wrm-schedule-tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wrm-schedule-empty {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.wrm-schedule-refresh {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.3s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.wrm-schedule-refresh:hover {
+  background: var(--bg-tertiary, rgba(255, 255, 255, 0.06));
+  color: var(--text-primary);
+  transform: rotate(180deg);
+}
+
+.wrm-schedule-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.wrm-schedule-badge.on-air {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.wrm-schedule-badge.next {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.wrm-schedule-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wrm-schedule-time {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.wrm-section {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wrm-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.wrm-bottom-row {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  max-height: 220px;
+  flex-shrink: 0;
+}
+
+.wrm-participants-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  border-bottom: none;
+}
+
+.wrm-empty {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  padding: 8px 0;
+}
+
+/* Participants */
+.wrm-participant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wrm-participant {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  font-size: 13px;
+}
+
+.wrm-participant-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wrm-me-badge {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+
+.wrm-participant-role {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.wrm-participant-status {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.wrm-badge-waiting {
+  background: rgba(107, 114, 128, 0.1);
+  color: var(--text-secondary);
+}
+
+.wrm-badge-away {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.wrm-badge-ready {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--success, #22c55e);
+}
+
+/* Chat */
+.wrm-chat-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-bottom: none;
+}
+
+.wrm-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0;
+  min-height: 120px;
+}
+
+.wrm-chat-msg {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.wrm-chat-msg.mine {
+  background: var(--accent-bg);
+}
+
+.wrm-chat-sender {
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.wrm-chat-text {
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.wrm-chat-time {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.wrm-chat-input {
+  display: flex;
+  gap: 8px;
+  padding-top: 10px;
+  margin-top: auto;
+}
+
+.wrm-chat-input input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.wrm-chat-input input:focus {
+  border-color: var(--accent);
+}
+
+.wrm-chat-input button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.wrm-chat-input button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wrm-chat-input button:not(:disabled):hover {
+  opacity: 0.9;
+}
+
+/* CaptureAgent Control Panel — full-height right sidebar */
+.wrm-control-panel {
+  width: 280px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.wrm-ctrl-panel-title {
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.wrm-ctrl-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.wrm-ctrl-disconnect-banner {
+  padding: 8px 16px;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--error, #ef4444);
+  font-size: 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.wrm-ctrl-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 120px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  padding: 20px;
+  text-align: center;
+}
+
+.wrm-ctrl-empty.wrm-ctrl-error {
+  color: var(--error);
+}
+
+.wrm-ctrl-section {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wrm-ctrl-section:last-child {
+  border-bottom: none;
+}
+
+.wrm-ctrl-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.wrm-ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-primary);
+  padding: 3px 0;
+}
+
+.wrm-ctrl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--error, #ef4444);
+  flex-shrink: 0;
+}
+
+.wrm-ctrl-dot.active {
+  background: var(--success, #22c55e);
+}
+
+.wrm-ctrl-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  min-width: 48px;
+}
+
+.wrm-ctrl-value {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.wrm-ctrl-health {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.wrm-ctrl-health.ok {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--success, #22c55e);
+}
+
+.wrm-ctrl-health.bad {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--error, #ef4444);
+}
+
+/* Resource bars */
+.wrm-resource-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.wrm-resource-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-width: 36px;
+}
+
+.wrm-resource-track {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.wrm-resource-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.wrm-resource-fill.normal {
+  background: var(--success, #22c55e);
+}
+
+.wrm-resource-fill.warning {
+  background: #f59e0b;
+}
+
+.wrm-resource-fill.critical {
+  background: var(--error, #ef4444);
+}
+
+.wrm-resource-pct {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  min-width: 32px;
+  text-align: right;
+}
+
+/* Toggle buttons */
+.wrm-ctrl-toggle {
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-top: 6px;
+}
+
+.wrm-ctrl-toggle:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wrm-ctrl-toggle.on {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.wrm-ctrl-toggle.on:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.wrm-ctrl-toggle.emergency {
+  border-color: var(--error, #ef4444);
+  color: var(--error, #ef4444);
+}
+
+.wrm-ctrl-toggle.emergency:hover:not(:disabled) {
+  background: var(--error, #ef4444);
+  color: white;
+}
+
+.wrm-ctrl-toggle.emergency.on {
+  background: var(--error, #ef4444);
+  color: white;
+  border-color: var(--error, #ef4444);
+  animation: wrm-emergency-pulse 1.5s infinite;
+}
+
+@keyframes wrm-emergency-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.wrm-ctrl-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wrm-ctrl-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 6px;
+}
+
+/* Config fields */
+.wrm-ctrl-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.wrm-ctrl-field label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-width: 56px;
+}
+
+.wrm-ctrl-field select {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.wrm-ctrl-field select:focus {
+  border-color: var(--accent);
+}
+
+.wrm-ctrl-field select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* STT Monitoring */
+.wrm-stt-monitor {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wrm-stt-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.wrm-stt-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.wrm-stt-ws-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+}
+
+.wrm-stt-ws-badge.connected {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--success, #22c55e);
+}
+
+.wrm-stt-partial-inline {
+  flex: 1;
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.wrm-stt-partial-inline:not(:empty)::after {
+  content: "▎";
+  animation: wrm-cursor-blink 1s step-end infinite;
+  color: var(--accent, #3b82f6);
+}
+
+@keyframes wrm-cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.wrm-stt-toggle-btn {
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.wrm-stt-toggle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wrm-stt-toggle-btn.on {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.wrm-stt-toggle-btn.on:hover {
+  opacity: 0.9;
+}
+
+.wrm-stt-clear-btn {
+  margin-left: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.wrm-stt-clear-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wrm-stt-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.wrm-stt-panel {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.wrm-stt-panel-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.wrm-stt-partial-line {
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wrm-stt-confirmed-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wrm-stt-confirmed-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--bg-secondary);
+}
+
+.wrm-stt-confirmed-text {
+  flex: 1;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wrm-stt-score {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.wrm-stt-score.high {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--success, #22c55e);
+}
+
+.wrm-stt-score.mid {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.wrm-stt-score.low {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--error, #ef4444);
+}
+
+.wrm-stt-subtitle-area {
+  flex: 1;
+  width: 100%;
+  min-height: 80px;
+  max-height: 150px;
+  resize: none;
+  border: none;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: inherit;
+  padding: 6px 8px;
+  border-radius: 4px;
+  outline: none;
+  white-space: pre-wrap; /* pre → pre-wrap : \r\n 유지 + 자동 줄바꿈 */
+  overflow-x: hidden; /* 수평 스크롤 제거 */
+  overflow-y: auto; /* 세로는 스크롤 유지 (max-height 150px 대응) */
+  word-break: break-word; /* 긴 단어/URL도 래핑 */
+  overflow-wrap: anywhere; /* 끊을 곳 없으면 어디서든 줄바꿈 */
+}
+
+.wrm-stt-subtitle-area::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Chat badge */
+.wrm-chat-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--error, #ef4444);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Chat preview (latest message inline in header) */
+.wrm-chat-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 320px;
+  margin-left: auto;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  font-size: 12px;
+}
+.wrm-chat-preview:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.wrm-chat-preview.has-unread {
+  border-color: var(--error, #ef4444);
+}
+.wrm-chat-preview-sender {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+.wrm-chat-preview-text {
+  color: var(--text-secondary, #cbd5e1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+.wrm-chat-preview-time {
+  color: var(--text-tertiary, #94a3b8);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Chat modal overlay */
+.wrm-chat-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+/* Chat modal */
+.wrm-chat-modal {
+  width: 400px;
+  height: 500px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wrm-chat-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.wrm-chat-modal-header button {
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.wrm-chat-modal-header button:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.wrm-chat-modal .wrm-chat-messages {
+  flex: 1;
+  padding: 12px 16px;
+  min-height: 0;
+}
+
+.wrm-chat-modal .wrm-chat-input {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  margin-top: 0;
+}
+
+/* CaptureAgent Summary Bar */
+.wrm-ca-summary-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 6px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+  font-size: 12px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.wrm-ca-sum-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wrm-ca-sum-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+.wrm-ca-sum-item.emergency {
+  color: #ef4444;
+  font-weight: 600;
+}
+.wrm-ca-sum-item.disconnected {
+  color: #ef4444;
+}
+.wrm-ca-sum-metric.disconnected {
+  color: #ef4444;
+  font-variant-numeric: tabular-nums;
+}
+.wrm-ca-sum-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+}
+.wrm-ca-sum-dot.ok {
+  background: var(--success, #22c55e);
+}
+.wrm-ca-sum-dot.warn {
+  background: #f59e0b;
+}
+.wrm-ca-sum-dot.bad {
+  background: #ef4444;
+}
+.wrm-ca-sum-dot.off {
+  background: var(--text-tertiary);
+}
+
+/* 피어 카운트 아이콘 (people) — 상태 dot 대신 "연결 갯수" 의미. */
+.wrm-ca-sum-icon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.wrm-ca-sum-item.disconnected .wrm-ca-sum-icon {
+  color: var(--text-tertiary);
+}
+
+.wrm-ca-sum-metrics {
+  display: inline-flex;
+  gap: 10px;
+  margin-left: auto;
+}
+.wrm-ca-sum-metric {
+  font-variant-numeric: tabular-nums;
+}
+.wrm-ca-sum-metric.warning {
+  color: #f59e0b;
+}
+.wrm-ca-sum-metric.critical {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.wrm-ca-sum-msg {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+.wrm-ca-sum-msg.error {
+  color: #ef4444;
+}
+
+/* .wrm-bottom-row 내부를 좌(STT) + 우(속기사) 2분할 */
+.wrm-stt-row {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 좌측 STT 모니터링: 고정 비율 또는 min-width로 압축 방지 */
+.wrm-stt-row .wrm-stt-monitor {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* 우측 속기사 draft 영역 */
+.wrm-steno-drafts {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-x: auto; /* 3명 이상이면 가로 스크롤 */
+  padding: 12px 20px 12px 0;
+}
+
+.wrm-steno-card {
+  flex: 1 1 220px; /* 기본 가변, 최소 220px 보장 */
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.wrm-steno-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary, var(--bg-secondary));
+}
+
+.wrm-steno-card-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.wrm-steno-card-status {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.wrm-steno-card-status.ready {
+  color: var(--success, #22c55e);
+}
+
+.wrm-steno-card-body {
+  flex: 1;
+  padding: 8px 10px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wrm-steno-empty {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.wrm-steno-card.is-turn {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 1px #22c55e66;
+}
+.wrm-steno-turn-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 8px;
+  background: #22c55e22;
+  color: #16a34a;
+  border: 1px solid #22c55e66;
+}
+
+/* ===== Monitoring Dashboard ===== */
+
+/* 사이드바 대시보드 버튼 */
+.wrm-sidebar-dashboard-wrap {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.wrm-sidebar-dashboard-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.wrm-sidebar-dashboard-btn:hover {
+  background: var(--bg-hover);
+}
+.wrm-sidebar-dashboard-btn.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.wrm-dashboard-summary {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.wrm-sidebar-dashboard-btn.active .wrm-dashboard-summary {
+  color: var(--accent);
+}
+
+/* 대시보드 영역 — 자체 스크롤 없음. 내부 섹션이 각자 스크롤 처리. */
+.wrm-dashboard-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+.wrm-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.wrm-dashboard-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary);
+}
+.wrm-dashboard-count {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.wrm-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 1400px) {
+  .wrm-dashboard-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 1024px) {
+  .wrm-dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.wrm-dashboard-empty {
+  grid-column: 1 / -1;
+  padding: 48px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+/* 타일 */
+.wrm-dashboard-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.wrm-dashboard-tile:hover {
+  border-color: var(--accent);
+}
+.wrm-dashboard-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+.wrm-dashboard-tile-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wrm-dashboard-tile-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  /* 부모 flex column 안에서 영상 영역이 stretch / shrink 되지 않게 — aspect-ratio 가
+   * 컨테이너 모양을 100% 결정하도록 보장 (영상 유무에 무관하게 동일 모양). */
+  flex: none;
+  overflow: hidden;
+}
+.wrm-dashboard-tile-video video {
+  /* normal-flow 시 video 의 intrinsic 크기가 컨테이너 높이를 인플레이션하는 케이스가 있어
+   * placeholder 와 동일하게 absolute inset:0 로 띄움. 컨테이너 모양은 aspect-ratio 가 단일 결정. */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.wrm-dashboard-tile-video-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+.wrm-dashboard-tile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.wrm-tile-status.ok {
+  color: #22c55e;
+}
+.wrm-tile-status.bad {
+  color: var(--error);
+}
+
+/* Main/Backup 세그먼트 토글 — 두 글자 (M/B) 만, 컴팩트 */
+.wrm-tile-variant-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-primary);
+  flex: none;
+}
+.wrm-tile-variant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  padding: 2px 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.wrm-tile-variant-btn + .wrm-tile-variant-btn {
+  border-left: 1px solid var(--border);
+}
+.wrm-tile-variant-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+.wrm-tile-variant-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+.wrm-tile-variant-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* 공용 단일 select (카드 크기 / 컬럼 수 등) */
+.wrm-dash-select {
+  height: 26px;
+  padding: 0 22px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 5 6 8 9 5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 10px 10px;
+  transition: border-color 0.12s;
+}
+.wrm-dash-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.wrm-dash-select:hover {
+  border-color: var(--accent);
+}
+.wrm-dash-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* 헬스 뱃지 */
+.wrm-tile-health-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.wrm-tile-health-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  border: 1px solid transparent;
+}
+.wrm-tile-health-badge.ok {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+.wrm-tile-health-badge.warn {
+  background: rgba(156, 163, 175, 0.15);
+  color: #9ca3af;
+  border-color: rgba(156, 163, 175, 0.3);
+}
+.wrm-tile-health-badge.bad {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.wrm-tile-health-peers {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-left: 2px;
+}
+
+/* 자막미송출 fault badge — health badge 와 같은 톤이지만 폭이 가변 (텍스트 포함). */
+.wrm-tile-fault-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.wrm-tile-fault-badge.ok {
+  background: rgba(34, 197, 94, 0.12);
+  color: #16a34a;
+  border-color: rgba(34, 197, 94, 0.25);
+}
+.wrm-tile-fault-badge.warn {
+  background: rgba(156, 163, 175, 0.12);
+  color: #9ca3af;
+  border-color: rgba(156, 163, 175, 0.25);
+}
+.wrm-tile-fault-badge.bad {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.4);
+  /* fault 활성 시 시선 유도 */
+  animation: wrm-fault-pulse 1.5s ease-in-out infinite;
+}
+@keyframes wrm-fault-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* 타일 헤더 (2줄: 채널+토글 / 프로그램명) */
+.wrm-dashboard-tile-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.wrm-tile-head-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wrm-tile-program {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  overflow: hidden;
+}
+.wrm-tile-program.empty {
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+.wrm-tile-program-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+.wrm-tile-program-row.next {
+  color: var(--text-tertiary);
+}
+.wrm-tile-program-icon {
+  color: var(--accent);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.wrm-tile-program-row.next .wrm-tile-program-icon {
+  color: var(--text-tertiary);
+}
+.wrm-tile-program.empty .wrm-tile-program-icon {
+  color: var(--text-tertiary);
+}
+.wrm-tile-program-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.wrm-tile-program-time {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+}
+
+/* 타일 풋 — 헬스 2행 레이아웃 */
+.wrm-dashboard-tile-foot {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.wrm-tile-foot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wrm-tile-health-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+}
+.wrm-tile-health-row.disabled {
+  opacity: 0.55;
+}
+.wrm-tile-health-row-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wrm-tile-health-row-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+/* STT / 자동송출 / LLM 토글 상태 pill — health badge 보다 한 단계 크게,
+   라벨+ON/OFF 텍스트 표기로 한눈에 구분되도록. variant 별 색 톤:
+   stt=초록, emergency=빨강, llm=보라. */
+.wrm-tile-state-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 18px; /* health-row-label 폭과 정렬 */
+  flex-wrap: wrap;
+}
+.wrm-tile-state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 7px;
+  border-radius: 10px;
+  font-size: 10px;
+  line-height: 1;
+  border: 1px solid var(--border);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.wrm-tile-state-pill-label {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.wrm-tile-state-pill-value {
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: rgba(156, 163, 175, 0.18);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  min-width: 22px;
+  text-align: center;
+}
+.wrm-tile-state-pill.off .wrm-tile-state-pill-value {
+  background: rgba(156, 163, 175, 0.18);
+  color: var(--text-tertiary);
+}
+/* ON 상태별 색 톤 — detail header 의 STT ON / 자동송출 ON 톤과 일치 */
+.wrm-tile-state-pill.stt.on {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.08);
+  color: #16a34a;
+}
+.wrm-tile-state-pill.stt.on .wrm-tile-state-pill-value {
+  background: #22c55e;
+  color: #fff;
+}
+.wrm-tile-state-pill.emergency.on {
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+  animation: wrm-emergency-pulse 1.5s infinite;
+}
+.wrm-tile-state-pill.emergency.on .wrm-tile-state-pill-value {
+  background: #ef4444;
+  color: #fff;
+}
+.wrm-tile-state-pill.llm.on {
+  border-color: rgba(139, 92, 246, 0.5);
+  background: rgba(139, 92, 246, 0.08);
+  color: #7c3aed;
+}
+.wrm-tile-state-pill.llm.on .wrm-tile-state-pill-value {
+  background: #8b5cf6;
+  color: #fff;
+}
+.wrm-tile-state-pill.disabled {
+  opacity: 0.5;
+}
+.wrm-tile-resources {
+  display: flex;
+  gap: 10px;
+  margin-left: 18px; /* health-row-label 폭과 정렬 */
+  flex-wrap: wrap;
+}
+.wrm-tile-resource {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.wrm-tile-resource.normal {
+  color: var(--text-secondary);
+}
+.wrm-tile-resource.warning {
+  color: #eab308;
+}
+.wrm-tile-resource.critical {
+  color: #ef4444;
+}
+
+/* 그리드 헤더의 영상 보기 전역 토글 */
+.wrm-dashboard-preview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+  margin-left: auto;
+}
+.wrm-dashboard-preview-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.wrm-dashboard-preview-toggle.on {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.wrm-dashboard-preview-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #555;
+  display: inline-block;
+}
+.wrm-dashboard-preview-dot.on {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+}
+
+/* ========================================================================
+   Dashboard 개선판 — 컨트롤 바 / 섹션 / 컴팩트 카드 / 테이블 / 칩
+   ======================================================================== */
+
+/* 컨트롤 바 */
+.wrm-dash-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 0 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg-primary);
+  z-index: 5;
+}
+.wrm-dash-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 220px;
+}
+.wrm-dash-search svg {
+  color: var(--text-tertiary);
+  flex: none;
+}
+.wrm-dash-search input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+}
+.wrm-dash-search input::placeholder {
+  color: var(--text-tertiary);
+}
+.wrm-dash-search-clear {
+  background: transparent;
+  border: 0;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.wrm-dash-search-clear:hover {
+  color: var(--text-primary);
+}
+
+.wrm-dash-toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+.wrm-dash-toggle {
+  padding: 5px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.wrm-dash-toggle + .wrm-dash-toggle {
+  border-left: 1px solid var(--border);
+}
+.wrm-dash-toggle:hover {
+  color: var(--text-primary);
+}
+.wrm-dash-toggle.active {
+  background: var(--accent);
+  color: #fff;
+}
+.wrm-dash-toggle.size {
+  min-width: 32px;
+}
+
+/* 컨트롤바 영상 토글 — 기존 .wrm-dashboard-preview-toggle 와 동일한 디자인 */
+.wrm-dash-preview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.wrm-dash-preview-toggle:hover {
+  color: var(--text-primary);
+}
+.wrm-dash-preview-toggle.on {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.wrm-dash-preview-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #555;
+  display: inline-block;
+}
+.wrm-dash-preview-dot.on {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+}
+
+/* 섹션 컨테이너 — viewport 안에 모든 섹션이 들어가도록 자체 스크롤 없음 */
+.wrm-dashboard-sections {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  gap: 16px;
+}
+
+/* 공용 섹션 박스 — 이슈 감지 / 장애 알림 / 모든 채널 등이 동일한 카드 외형 + 내부 스크롤 */
+.wrm-dash-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+.wrm-dash-section-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.wrm-dash-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.wrm-dash-section-icon {
+  font-size: 14px;
+}
+.wrm-dash-section-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.wrm-dash-section-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.wrm-dash-section.favorites .wrm-dash-section-icon {
+  color: #facc15;
+}
+.wrm-dash-section.faults .wrm-dash-section-icon {
+  color: var(--error);
+}
+
+/* 이슈 감지 섹션 — 카드 1행만, 가로로 쌓이며 가로 스크롤 발생.
+   세로 방향은 카드 1행 자연 높이만 — 수직 스크롤 절대 안 생김. */
+.wrm-dashboard-sections > .wrm-dash-section.faults {
+  flex: 0 0 auto;
+}
+.wrm-dash-section.faults > .wrm-dash-section-body {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* 이슈 감지 안의 카드 그리드는 grid 가 아닌 flex row nowrap 으로 — 카드는 wrap 없이 가로로 늘어남 */
+.wrm-dash-section.faults .wrm-dashboard-grid {
+  display: flex !important;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: max-content;     /* 자식 카드 폭 합산 — 가로 overflow 의 기반 */
+}
+.wrm-dash-section.faults .wrm-dashboard-grid > * {
+  flex: 0 0 var(--wrm-tile-min, 320px);
+  width: var(--wrm-tile-min, 320px);
+}
+
+.wrm-dash-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+}
+.wrm-dash-empty.hint {
+  background: transparent;
+}
+
+/* 카드 크기 가변 그리드 — 기존 4컬럼 고정 grid 를 override */
+.wrm-dashboard-grid {
+  display: grid !important;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--wrm-tile-min, 320px), 1fr)
+  ) !important;
+  gap: 12px;
+}
+.wrm-dashboard-grid.compact {
+  /* compact 그리드는 카드 높이가 작아서 동일 변수로 충분 */
+}
+
+/* 즐겨찾기 별 버튼 */
+.wrm-dash-fav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--text-tertiary);
+  border-radius: 4px;
+  flex: none;
+}
+.wrm-dash-fav:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.wrm-dash-fav.on {
+  color: #facc15;
+}
+.wrm-tile-fav {
+  margin-right: 2px;
+}
+
+/* DashboardTileVideo 헤더의 ✕ 해제 버튼 (이슈 감지 카드 전용) */
+.wrm-tile-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  flex: none;
+  margin-left: 6px;
+  font-size: 13px;
+  line-height: 1;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
+}
+.wrm-tile-dismiss:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--error);
+}
+
+/* ── 카드 외곽 알림 강조 (자막미송출=빨강, 속보=주황) ── */
+.wrm-dashboard-tile.alert-subtitle {
+  border-color: rgba(239, 68, 68, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(239, 68, 68, 0.5),
+    0 0 18px rgba(239, 68, 68, 0.28);
+  background:
+    linear-gradient(to bottom, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0)),
+    var(--bg-secondary);
+}
+.wrm-dashboard-tile.alert-breaking {
+  border-color: rgba(249, 115, 22, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(249, 115, 22, 0.5),
+    0 0 18px rgba(249, 115, 22, 0.28);
+  background:
+    linear-gradient(to bottom, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0)),
+    var(--bg-secondary);
+}
+
+/* 영상 좌측 상단 알림 오버레이 (두 개 동시 발생 시 세로 stack).
+ * 비디오 영역(.wrm-dashboard-tile-video, position:relative) 안에 absolute 로 띄움 —
+ * 카드 크기에 영향 없음. pointer-events:none 으로 카드 클릭 / video 조작 방해 안 함. */
+.wrm-tile-alert-banner {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  pointer-events: none;
+  max-width: calc(100% - 12px);
+}
+.wrm-tile-alert-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  /* 영상 위에서도 잘 보이게 그림자 + 텍스트 그림자 */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.wrm-tile-alert-item.subtitle {
+  background: var(--error);
+}
+.wrm-tile-alert-item.breaking {
+  background: #f97316;
+}
+
+/* ── 채널 상세 헤더 알림 배지 (제목 앞) ── */
+.wrm-detail-alert {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.3px;
+  margin-right: 10px;
+  white-space: nowrap;
+  animation: wrm-alert-pulse 1.6s ease-in-out infinite;
+}
+.wrm-detail-alert.subtitle {
+  background: var(--error);
+}
+.wrm-detail-alert.breaking {
+  background: #f97316;
+}
+@keyframes wrm-alert-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+/* 컴팩트 카드 */
+.wrm-dashboard-tile.compact {
+  /* 비디오 영역이 없어 헤더 + foot 만. min-height 보정으로 그리드 균일성 */
+}
+.wrm-dashboard-tile.compact .wrm-dashboard-tile-head {
+  border-bottom: 0;
+}
+.wrm-dashboard-tile-foot.compact {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10px;
+  gap: 8px;
+}
+.wrm-tile-program.compact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 8px;
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.wrm-tile-foot-spacer {
+  flex: 1;
+}
+.wrm-tile-foot-peers {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.wrm-tile-variant-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+/* StatusCells — 시스템 모드 */
+.wrm-dash-system {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wrm-dash-system.layout-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.wrm-dash-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.wrm-dash-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--border);
+  background: var(--bg-primary);
+}
+.wrm-dash-badge.ok {
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.1);
+}
+.wrm-dash-badge.warn {
+  color: #eab308;
+  border-color: rgba(234, 179, 8, 0.45);
+  background: rgba(234, 179, 8, 0.1);
+}
+.wrm-dash-badge.bad {
+  color: var(--error);
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.wrm-dash-resources {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wrm-dash-resource {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.wrm-dash-resource.warning {
+  color: #eab308;
+  border-color: rgba(234, 179, 8, 0.45);
+}
+.wrm-dash-resource.critical {
+  color: var(--error);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+/* StatusCells — 송출 모드.
+   5개 항목(자막/자동송출/속보/폐쇄자막/녹화) 을 동일 외형 grid 로 정렬.
+   변형별 색 분산 없이 ON/OFF/Critical 3톤으로 통일. 모서리는 사각(라운드 3px). */
+.wrm-bc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+}
+/* 좁은 컴팩트 카드에서는 자동 분배 — 2열로 줄바꿈 */
+@media (max-width: 480px) {
+  .wrm-bc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wrm-bc-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 4px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: inherit;
+  cursor: default;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
+}
+.wrm-bc-item.clickable {
+  cursor: pointer;
+}
+.wrm-bc-item:disabled {
+  cursor: not-allowed;
+}
+.wrm-bc-item.clickable:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.wrm-bc-item-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.wrm-bc-item-value {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  line-height: 1.2;
+}
+
+/* state 색상 — 단일 톤 체계 */
+.wrm-bc-item.state-off {
+  color: var(--text-secondary);
+}
+.wrm-bc-item.state-off .wrm-bc-item-value {
+  color: var(--text-tertiary);
+}
+
+.wrm-bc-item.state-on {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.55);
+}
+.wrm-bc-item.state-on .wrm-bc-item-value {
+  color: #60a5fa;
+}
+
+.wrm-bc-item.state-critical {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.55);
+}
+.wrm-bc-item.state-critical .wrm-bc-item-value {
+  color: #ef4444;
+}
+
+.wrm-bc-item.state-disabled {
+  opacity: 0.55;
+}
+.wrm-bc-item.state-disabled .wrm-bc-item-value {
+  color: var(--text-tertiary);
+}
+
+.wrm-bc-item.loading {
+  opacity: 0.7;
+}
+
+/* 테이블 */
+.wrm-dash-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+}
+.wrm-dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.wrm-dash-table thead th {
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+}
+.wrm-dash-table tbody td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.wrm-dash-row {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.wrm-dash-row:hover {
+  background: var(--bg-hover);
+}
+.wrm-dash-cell-fav {
+  width: 28px;
+}
+.wrm-dash-cell-name {
+  min-width: 160px;
+}
+.wrm-dash-row-name {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-right: 8px;
+}
+.wrm-dash-row-peers {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.wrm-dash-cell-variant {
+  width: 88px;
+}
+.wrm-dash-cell-subtitle {
+  min-width: 120px;
+}
+
+.wrm-dash-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+}
+.wrm-dash-dot.ok {
+  background: #22c55e;
+}
+.wrm-dash-dot.warn {
+  background: #eab308;
+}
+.wrm-dash-dot.bad {
+  background: var(--error);
+}
+
+.wrm-dash-num {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.wrm-dash-num.warning {
+  color: #eab308;
+}
+.wrm-dash-num.critical {
+  color: var(--error);
+}
+
+.wrm-dash-row-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wrm-dash-row-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.wrm-dash-row-toggle.disabled {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-tertiary);
+}
+.wrm-dash-row-toggle.off {
+  color: var(--text-tertiary);
+}
+/* 단일 ON 톤 — variant 별 다른 색을 제거해 시각 정돈 */
+.wrm-dash-row-toggle.on {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.wrm-dash-row-toggle.loading {
+  opacity: 0.7;
+}
+
+/* ── 이슈 탭 하단: [장애 알림] | [모든 채널] 좌우 분할 — 남은 viewport 영역 채움 ── */
+.wrm-broadcast-bottom-row {
+  display: grid;
+  grid-template-columns: minmax(360px, 460px) minmax(0, 1fr);
+  gap: 16px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 1200px) {
+  .wrm-broadcast-bottom-row {
+    grid-template-columns: 1fr;
+  }
+}
+/* 좌우 wrapper — 각자 내부 스크롤 처리 */
+.wrm-broadcast-bottom-faults,
+.wrm-broadcast-bottom-channels {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* wrapper 안 단일 섹션이 wrapper height 를 가득 채우도록 (그렇지 않으면
+   section 이 자기 콘텐츠만큼만 그려져 wrapper 아래에 빈 공간이 생긴다) */
+.wrm-broadcast-bottom-faults > .wrm-system-faults,
+.wrm-broadcast-bottom-channels > .wrm-dash-section {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ── 채널명 셀의 M/B 상태 dot ── */
+.wrm-dash-row-variant-dots {
+  display: inline-flex;
+  gap: 3px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.wrm-dash-row-variant-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #555;
+  display: inline-block;
+}
+.wrm-dash-row-variant-dot.on {
+  background: #22c55e;
+}
+
+/* ── 자막 상태 셀 (테이블 단색) ── */
+.wrm-dash-subtitle-state {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+.wrm-dash-subtitle-state.ok {
+  color: var(--text-secondary);
+}
+.wrm-dash-subtitle-state.critical {
+  color: var(--error);
+}
+
+/* ── 설명 셀 (인라인 편집) ── */
+.wrm-dash-cell-desc {
+  min-width: 180px;
+  max-width: 320px;
+}
+.wrm-dash-desc {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  cursor: text;
+  color: var(--text-primary);
+  font-size: 12px;
+  padding: 2px 0;
+}
+.wrm-dash-desc-empty {
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+.wrm-dash-desc-input {
+  width: 100%;
+  padding: 3px 6px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+}
+
+/* 에러 토스트 */
+.wrm-dash-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  background: var(--error);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+  max-width: 480px;
+}
+
+/* Network quality badge */
+.wrm-net-badge {
+  font-size: 12px;
+  line-height: 1;
+  padding: 1px 4px;
+  border-radius: 3px;
+  cursor: default;
+}
+.wrm-net-badge.good {
+  color: #22c55e;
+}
+.wrm-net-badge.fair {
+  color: #eab308;
+}
+.wrm-net-badge.poor {
+  color: #ef4444;
+}
+.wrm-net-badge.unknown {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+/* ==== Recordings Modal (녹화영상 목록 + 재생) ==== */
+
+.wrm-rec-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.wrm-rec-modal {
+  width: min(1280px, 100%);
+  height: min(780px, 100%);
+  background: var(--bg-primary);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+.wrm-rec-modal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+}
+.wrm-rec-modal-list-pane {
+  flex: 0 0 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+.wrm-rec-modal-player-pane {
+  flex: 1;
+  min-width: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+.wrm-rec-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.wrm-rec-modal-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.wrm-rec-modal-actions {
+  display: flex;
+  gap: 8px;
+}
+.wrm-rec-modal-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 18px;
+  padding: 4px 8px;
+}
+.wrm-rec-modal-actions button:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.wrm-rec-modal-player {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wrm-rec-player-empty {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+.wrm-rec-now-playing {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 6px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  color: white;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.wrm-rec-modal-list {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 8px 16px;
+}
+.wrm-rec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.wrm-rec-table th {
+  text-align: left;
+  padding: 8px 6px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg-primary);
+}
+.wrm-rec-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border-light, #f3f4f6);
+}
+.wrm-rec-table tr.playing {
+  background: rgba(6, 182, 212, 0.08);
+}
+.wrm-rec-table tr.playing td:first-child {
+  border-left: 3px solid #06b6d4;
+}
+.wrm-rec-table em {
+  color: var(--text-tertiary);
+  font-style: normal;
+}
+
+.wrm-rec-play-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #06b6d4;
+  color: #06b6d4;
+  background: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.wrm-rec-play-btn:hover:not(:disabled) {
+  background: #06b6d4;
+  color: white;
+}
+.wrm-rec-play-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 행별 우측 액션 버튼 그룹 (다운로드/삭제) */
+.wrm-rec-row-actions {
+  display: flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+.wrm-rec-icon-btn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  background: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+.wrm-rec-icon-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.wrm-rec-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.wrm-rec-download-btn:hover:not(:disabled) {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+.wrm-rec-delete-btn:hover:not(:disabled) {
+  border-color: #dc2626;
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.wrm-rec-status {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.wrm-rec-status.uploaded {
+  background: #d1fae5;
+  color: #065f46;
+}
+.wrm-rec-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+.wrm-rec-status.failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.wrm-rec-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+.wrm-rec-error {
+  padding: 24px;
+  text-align: center;
+  color: var(--error);
+  font-size: 13px;
+}
+.wrm-rec-modal-footer {
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* ==== Recordings Modal — agent local pending/failed section ==== */
+
+.wrm-rec-local-section {
+  flex-shrink: 0;
+  margin: 8px 16px 0;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: #fffbeb;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.wrm-rec-local-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #92400e;
+  margin-bottom: 6px;
+}
+.wrm-rec-local-count {
+  background: #f59e0b;
+  color: white;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.wrm-rec-local-error {
+  color: #b91c1c;
+  font-size: 12px;
+  padding: 4px 0;
+}
+.wrm-rec-local-table {
+  font-size: 12px;
+}
+.wrm-rec-local-table th {
+  background: transparent;
+  position: static;
+}
+.wrm-rec-local-table td {
+  border-bottom: 1px solid rgba(245, 158, 11, 0.15);
+}
+.wrm-rec-local-table code {
+  font-family: "SF Mono", "Cascadia Code", "Consolas", monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.wrm-rec-local-err {
+  color: #b91c1c;
+  font-size: 11px;
+  max-width: 380px;
+  word-break: break-word;
+}
+
+/* ========================================================================
+   Monitoring Tabs + System Monitoring 대시보드
+   ======================================================================== */
+
+.wrm-monitoring-tabs-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.wrm-monitoring-tabs {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  background: var(--bg-primary);
+  flex: none;
+  gap: 4px;
+}
+.wrm-monitoring-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.wrm-monitoring-tab:hover {
+  color: var(--text-primary);
+}
+.wrm-monitoring-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.wrm-monitoring-tab-icon {
+  font-size: 16px;
+}
+
+/* 탭 nav 우측 끝 — 전역 액션 (카드 크기 + 영상 토글) */
+.wrm-monitoring-tabs-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.wrm-monitoring-tab-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;          /* ← 자체 스크롤 없음. 내부 섹션이 스크롤 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 시스템 탭 컨테이너 — viewport 안에 모두 들어감, 내부 섹션이 스크롤 */
+.wrm-system-tab {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  gap: 16px;
+  padding: 16px;
+}
+
+/* 1행: 서버 시스템 (full width, 자연 높이) */
+.wrm-system-row-server {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+/* 2행: 장애알림(좌, 확장) + 채널별 카드(우) — 남은 영역 채움 */
+.wrm-system-row-main {
+  display: grid;
+  grid-template-columns: minmax(360px, 460px) minmax(0, 1fr);
+  gap: 16px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 1200px) {
+  .wrm-system-row-main {
+    grid-template-columns: 1fr;
+  }
+}
+/* 행 안의 두 자식 (FaultsPanel section, channels area) — 각자 내부 스크롤 */
+.wrm-system-row-main > * {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.wrm-system-channels-area {
+  min-width: 0;
+}
+/* channels-area wrapper 안의 ChannelSystemGrid section 이 wrapper height 를 채움 */
+.wrm-system-channels-area > .wrm-system-channels {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* 서버 메트릭 패널 */
+.wrm-server-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.wrm-server-metrics-loading,
+.wrm-server-metrics-error {
+  padding: 40px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+.wrm-server-metrics-error {
+  color: var(--error);
+}
+.wrm-server-metrics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wrm-server-metrics-head h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+.wrm-server-metrics-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.wrm-server-metrics-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555;
+}
+.wrm-server-metrics-dot.on {
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+/* 게이지 행 */
+.wrm-server-gauges {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.wrm-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.wrm-gauge-chart {
+  position: relative;
+  width: 100%;
+}
+.wrm-gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.wrm-gauge-value {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.wrm-gauge-sublabel {
+  font-size: 9px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+  text-align: center;
+  max-width: 96px;
+  line-height: 1.2;
+}
+.wrm-gauge-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+/* 서버 메트릭 본문 — 게이지/차트/보조지표 3그룹 가로 한 줄 배치.
+   가용 폭이 부족하면 그룹 단위로 wrap. */
+.wrm-server-metrics-body {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
+}
+.wrm-server-metrics-body .wrm-server-gauges {
+  flex: 0 0 auto;
+  flex-wrap: nowrap; /* 게이지 3개는 항상 한 줄 */
+  align-items: center;
+}
+.wrm-server-metrics-body .wrm-server-charts {
+  flex: 1 1 360px;
+  min-width: 0;
+  align-self: stretch;
+}
+.wrm-server-metrics-body .wrm-server-aux {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, auto));
+  gap: 8px;
+  align-content: start;
+}
+
+/* 라인 차트 영역 — 본문 안에서는 가로 2열 (CPU/RAM 나란히) */
+.wrm-server-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .wrm-server-charts {
+    grid-template-columns: 1fr;
+  }
+}
+.wrm-metric-chart {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px 4px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+}
+.wrm-metric-chart-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+  flex: none;
+}
+.wrm-metric-chart-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+/* 보조 지표 행 */
+.wrm-server-aux {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+.wrm-server-aux-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.wrm-server-aux-item.warn {
+  border-color: rgba(234, 179, 8, 0.45);
+}
+.wrm-server-aux-item.warn .wrm-server-aux-value {
+  color: #eab308;
+}
+.wrm-server-aux-item.net .wrm-server-aux-value {
+  color: #3b82f6;
+}
+.wrm-server-aux-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.wrm-server-aux-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.wrm-server-aux-sub {
+  font-size: 9px;
+  color: var(--text-tertiary);
+}
+
+/* 장애 알림 — DashboardSection 과 동일한 카드 외형 + 내부 스크롤 (FaultsPanel 자체 마크업) */
+.wrm-system-faults {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 0;
+  overflow: hidden;
+  /* grid item 으로 들어갈 때 부모가 height 결정 — minHeight prop 은 빈 화면일 때 시각 균형용 */
+}
+.wrm-system-faults-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.wrm-system-faults-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.wrm-system-faults-title span:first-child { color: var(--error); }
+.wrm-system-faults-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+/* body — 내부 스크롤. list / empty 모두 여기 자식 */
+.wrm-system-faults-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.wrm-system-faults-body > .wrm-dash-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 장애 알림 list (Redis buffer 데이터) — 스크롤은 부모(.wrm-system-faults-body) 가 담당 */
+.wrm-system-faults-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wrm-fault-row {
+  display: grid;
+  grid-template-columns: 3px 72px 110px 100px 1fr;
+  align-items: center;
+  column-gap: 14px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+/* 좌측 색바 (level 별 색 — JSX inline style 로 background 주입) */
+.wrm-fault-bar {
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+}
+.wrm-fault-time {
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.wrm-fault-type {
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wrm-fault-channel {
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 채널 빈 칸 — background/padding 제거해 빈 영역만 자리 유지 */
+.wrm-fault-channel:empty {
+  background: transparent;
+  padding: 0;
+}
+.wrm-fault-note {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ── 헤더 우측 toolbar (필터·색상 버튼) ── */
+.wrm-fault-toolbar {
+  display: flex;
+  gap: 6px;
+}
+.wrm-fault-tool-btn {
+  position: relative;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.wrm-fault-tool-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.wrm-fault-tool-btn.active {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+/* 활성 필터가 있음을 알리는 우상단 점 */
+.wrm-fault-tool-btn.has-dot::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ── Popover (헤더 아래 inline 영역) ── */
+.wrm-fault-popover {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.wrm-fault-popover-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wrm-fault-popover-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.wrm-fault-popover-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.wrm-fault-popover-empty {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.wrm-fault-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.wrm-fault-chip:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.wrm-fault-chip.checked {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+}
+.wrm-fault-chip input {
+  display: none;
+}
+
+/* 색상 picker grid */
+.wrm-fault-color-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wrm-fault-color-row {
+  display: grid;
+  grid-template-columns: 18px 80px 60px;
+  align-items: center;
+  gap: 10px;
+}
+.wrm-fault-color-bar {
+  width: 18px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+.wrm-fault-color-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+.wrm-fault-color-row input[type="color"] {
+  width: 100%;
+  height: 24px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wrm-fault-popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.wrm-fault-popover-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.wrm-fault-popover-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* 채널별 시스템 상태 — DashboardSection 과 동일 외형 + 내부 스크롤 */
+.wrm-system-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+.wrm-system-channels-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.wrm-system-channels-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.wrm-system-channels-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.wrm-system-channels-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* 채널 그리드 / empty 가 섹션 본문 — 자체 스크롤 */
+.wrm-system-channels > .wrm-dashboard-grid,
+.wrm-system-channels > .wrm-dash-empty {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+/* 섹션 본문이 flex 1 로 늘어나도 카드 자체는 콘텐츠 크기로 고정.
+ * align-items: start → grid cell 안에서 stretch 차단 (카드 높이 콘텐츠 기준)
+ * align-content: start → 남는 row 공간을 위쪽으로 몰아 빈 공간만 늘어남 */
+.wrm-system-channels > .wrm-dashboard-grid {
+  align-items: start;
+  align-content: start;
+}
+
+/* 시스템 카드 — 한 화면에 많이 보이도록 컴팩트화 */
+.wrm-tile-sparklines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.wrm-tile-sparkline-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wrm-tile-sparkline-label {
+  flex: 0 0 28px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  letter-spacing: 0.3px;
+}
+.wrm-tile-sparkline-empty {
+  flex: 1;
+  font-size: 9px;
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+.wrm-sparkline {
+  flex: 1;
+  min-width: 0;
+}
+.wrm-sparkline.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  font-size: 9px;
+}
+.wrm-tile-system-foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 2px;
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+.wrm-tile-system-foot-spacer {
+  flex: 1;
+}
+.wrm-tile-system-foot-samples {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 시스템 카드 컴팩트 — 헤더/푸터 padding 축소 + 채널명 폰트 축소 */
+.wrm-dashboard-tile.compact.system .wrm-dashboard-tile-head {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+.wrm-dashboard-tile.compact.system .wrm-dashboard-tile-name {
+  font-size: 12px;
+}
+.wrm-dashboard-tile.compact.system .wrm-dashboard-tile-foot.compact.system {
+  padding: 6px 8px;
+  gap: 6px;
+}
+.wrm-dashboard-tile.compact.system .wrm-tile-variant-btn {
+  padding: 2px 5px;
+  font-size: 10px;
+}
+.wrm-dashboard-tile.compact.system .wrm-dash-badges {
+  gap: 3px;
+}
+.wrm-dashboard-tile.compact.system .wrm-dash-badge {
+  min-width: 24px;
+  padding: 1px 4px;
+  font-size: 9px;
+}
+.wrm-dashboard-tile.compact.system .wrm-dash-resources {
+  gap: 3px;
+}
+.wrm-dashboard-tile.compact.system .wrm-dash-resource {
+  padding: 1px 4px;
+  font-size: 9px;
+}
+.wrm-dashboard-tile.compact.system .wrm-dash-system {
+  gap: 3px;
+}
+
+/* ── 송출 탭 레이아웃 (본문 + 우측 즐겨찾기 사이드바) ──────────────────── */
+.wrm-broadcast-tab-layout {
+  position: relative; /* .wrm-fav-sidebar.floating 의 absolute 기준 */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+.wrm-broadcast-tab-layout.has-pinned-sidebar {
+  grid-template-columns: minmax(0, 1fr) var(--wrm-fav-sidebar-width, 360px);
+}
+.wrm-broadcast-tab-main {
+  min-width: 0;
+}
+
+/* ── 즐겨찾기 사이드바 ──────────────────────────────────────────────── */
+.wrm-fav-sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border);
+}
+.wrm-fav-sidebar.pinned {
+  /* grid 두 번째 셀로 자리 차지 — 본문 폭이 자연스럽게 줄어듦 */
+}
+.wrm-fav-sidebar.floating {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--wrm-fav-sidebar-width, 360px);
+  z-index: 20;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.35);
+}
+.wrm-fav-sidebar.resizing {
+  /* drag 중 텍스트 선택 방지는 body 에서 처리, 시각 피드백만 */
+  user-select: none;
+}
+.wrm-fav-sidebar-resize {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  cursor: ew-resize;
+  z-index: 1;
+  background: transparent;
+}
+.wrm-fav-sidebar-resize:hover,
+.wrm-fav-sidebar.resizing .wrm-fav-sidebar-resize {
+  background: var(--accent);
+  opacity: 0.6;
+}
+.wrm-fav-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+.wrm-fav-sidebar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.wrm-fav-sidebar-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.wrm-fav-sidebar-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wrm-fav-sidebar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.wrm-fav-sidebar-icon-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary, rgba(255, 255, 255, 0.05));
+  border-color: var(--border);
+}
+.wrm-fav-sidebar-icon-btn.active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.wrm-fav-sidebar-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+}
+.wrm-fav-sidebar-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--wrm-fav-cols, 1), minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* 좁은 화면: pinned 도 floating 처럼 본문을 덮게 (좁은 환경에서 본문 폭 보호) */
+@media (max-width: 1100px) {
+  .wrm-broadcast-tab-layout.has-pinned-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wrm-fav-sidebar.pinned {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--wrm-fav-sidebar-width, 360px);
+    z-index: 20;
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* ── [송출 모니터링] 목록뷰 (react-window 가상화) ─────────────────────── */
+.wrm-broadcast-list-wrap {
+  width: 100%;
+  /* 부모(DashboardSection 본문) flex column 안에서 잔여 영역을 채움.
+   * react-window 2.x List 는 자체적으로 부모 크기에 fit. */
+  height: 100%;
+  min-height: 480px;
+}
+.wrm-broadcast-list {
+  width: 100%;
+  height: 100%;
+}
+/* row 본체 — react-window 가 style(absolute top/height) 을 inline 으로 주입.
+ * row 안 자식은 보통 flex 가로 배치. */
+.wrm-broadcast-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background 0.12s;
+  /* react-window 가 inline style 로 top/height 를 덮음 */
+}
+.wrm-broadcast-row:hover {
+  background: var(--bg-tertiary, rgba(255,255,255,0.04));
+}
+.wrm-broadcast-row.alert-subtitle {
+  border-left: 4px solid var(--error);
+  background:
+    linear-gradient(to right, rgba(239, 68, 68, 0.12), rgba(239, 68, 68, 0) 40%),
+    var(--bg-secondary);
+}
+.wrm-broadcast-row.alert-breaking {
+  border-left: 4px solid #f97316;
+  background:
+    linear-gradient(to right, rgba(249, 115, 22, 0.12), rgba(249, 115, 22, 0) 40%),
+    var(--bg-secondary);
+}
+
+/* 좌측 썸네일 영상 — 16:9 고정. row height 76 - padding 8 = 68 → 폭은 ~121. */
+.wrm-broadcast-row-video {
+  position: relative;
+  flex: none;
+  width: 120px;
+  height: 68px;
+  background: #000;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.wrm-broadcast-row-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.wrm-broadcast-row-video .wrm-dashboard-tile-video-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+}
+
+/* 채널명 + 알림 배지 (좌→우, 자동 줄임) */
+.wrm-broadcast-row-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+.wrm-broadcast-row-name-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+/* variant 토글 (M/B) — 카드와 동일 클래스 재사용 */
+.wrm-broadcast-row-variant {
+  flex: none;
+  display: inline-flex;
+  gap: 2px;
+}
+
+/* 상태 셀들 (송출 토글 4개) — row 마다 동일 위치/폭으로 정렬되도록 고정 폭.
+ * 내부 .wrm-bc-grid 가 4 균등 분할(repeat 4, 1fr)이라 셀 폭도 자동 균일. */
+.wrm-broadcast-row-cells {
+  flex: none;
+  width: 320px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 시스템 셀 (API/Agent/STT/V/A badge + CPU/RAM/DISK resource) — 가로 row.
+ * row 마다 동일 위치로 정렬되도록 컨테이너 고정 폭. */
+.wrm-broadcast-row-system {
+  flex: none;
+  width: 480px;
+  display: inline-flex;
+  align-items: center;
+}
+/* badge / resource 자체도 텍스트 길이와 무관하게 동일 폭 유지 */
+.wrm-broadcast-row-system .wrm-dash-badge {
+  min-width: 40px;
+  text-align: center;
+  justify-content: center;
+}
+.wrm-broadcast-row-system .wrm-dash-resource {
+  min-width: 64px;
+  text-align: center;
+}
+
+/* 우측: 인원수 + dismiss */
+.wrm-broadcast-row-foot {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.wrm-broadcast-row-peers {
+  font-variant-numeric: tabular-nums;
+}

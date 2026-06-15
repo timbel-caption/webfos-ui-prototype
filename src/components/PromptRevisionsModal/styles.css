@@ -1,0 +1,126 @@
+.prompt-revisions-modal {
+  max-width: 720px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.prompt-revisions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.prompt-revisions-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.prompt-revisions-body {
+  flex: 1;
+  overflow-y: auto;
+  margin: 12px 0;
+  min-height: 120px;
+}
+
+.prompt-revisions-loading,
+.prompt-revisions-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.prompt-revisions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prompt-revisions-row {
+  padding: 10px 12px;
+  background: rgba(127, 127, 127, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.prompt-revisions-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.prompt-revisions-rev {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.prompt-revisions-summary {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.prompt-revisions-role {
+  display: inline-block;
+  padding: 1px 8px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.prompt-revisions-name {
+  font-weight: 600;
+}
+
+.prompt-revisions-diff > summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.prompt-revisions-block {
+  margin-top: 6px;
+}
+
+.prompt-revisions-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.prompt-revisions-block pre {
+  margin: 0;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.prompt-revisions-actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}

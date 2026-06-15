@@ -1,0 +1,77 @@
+.direct-player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.direct-player video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.direct-player-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--text-inverse);
+  font-size: 14px;
+}
+
+.direct-player-overlay.error {
+  color: var(--status-red);
+}
+
+.direct-player-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--text-inverse);
+  border-radius: 50%;
+  animation: direct-player-spin 0.8s linear infinite;
+}
+
+@keyframes direct-player-spin {
+  to { transform: rotate(360deg); }
+}
+
+.direct-player-pip-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.direct-player:hover .direct-player-pip-btn,
+.direct-player-pip-btn.on {
+  opacity: 1;
+}
+
+.direct-player-pip-btn:hover {
+  background: rgba(0, 0, 0, 0.75);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.direct-player-pip-btn.on {
+  background: var(--accent-blue, #2563eb);
+  border-color: var(--accent-blue, #2563eb);
+}

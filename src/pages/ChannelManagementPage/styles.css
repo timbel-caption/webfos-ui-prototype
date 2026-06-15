@@ -1,0 +1,105 @@
+.channel-mgmt {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.channel-mgmt-body {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.channel-mgmt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.channel-mgmt-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.channel-table-wrapper {
+  overflow-x: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+.channel-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.channel-table th,
+.channel-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.channel-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  background: var(--bg-secondary);
+  position: sticky;
+  top: 0;
+}
+
+.channel-table tbody tr {
+  cursor: pointer;
+}
+
+.channel-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.channel-table tbody tr.selected {
+  background: var(--accent-bg, rgba(59, 130, 246, 0.1));
+  border-left: 3px solid var(--accent, #3b82f6);
+}
+
+.cell-code {
+  font-family: monospace;
+  font-weight: 500;
+}
+
+.cell-logo {
+  width: 80px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cell-url {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.source-type-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.source-type-hls {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+.source-type-whip {
+  background: rgba(139, 92, 246, 0.15);
+  color: #8b5cf6;
+}

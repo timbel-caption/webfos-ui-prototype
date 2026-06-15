@@ -1,0 +1,130 @@
+.room-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px;
+  transition: background-color 0.15s;
+}
+
+.room-card:hover:not(.inactive) {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+}
+
+.room-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.room-card.inactive {
+  opacity: 0.55;
+}
+
+.room-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.channel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.channel-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.room-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.room-status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.room-status.live {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.room-status.standby {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.room-status.offline {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.room-card-body {
+  margin-bottom: 12px;
+}
+
+.room-info {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.room-card-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-detail {
+  width: 100%;
+  padding: 6px 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn-detail:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-detail:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

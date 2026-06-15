@@ -1,0 +1,538 @@
+.work-page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.wp-header-bar {
+  padding: 6px 10px;
+  flex-shrink: 0;
+}
+
+.work-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.wp-header-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.wp-header-channel {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wp-header-sep {
+  color: var(--text-tertiary);
+}
+
+.wp-header-program {
+  color: var(--text-secondary);
+}
+
+.wp-back-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  margin-right: 12px;
+}
+
+.wp-back-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.wp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.wp-action-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.wp-action-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+/* 모니터링 영상 소스 토글 ON 상태 */
+.wp-action-btn.wp-action-on {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #34d399;
+  font-weight: 600;
+}
+.wp-action-btn.wp-action-on:hover:not(:disabled) {
+  background: #d1fae5;
+  border-color: #10b981;
+}
+.wp-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wp-action-emergency {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #f87171;
+  font-weight: 600;
+}
+
+.wp-action-emergency:hover:not(:disabled) {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
+
+.wp-action-emergency:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wp-settings-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.wp-settings-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+/* Mosaic root - flex child that fills the remaining space */
+.wp-mosaic {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  position: relative;
+}
+
+.wp-mosaic .mosaic-root,
+.wp-mosaic .mosaic,
+.wp-mosaic .mosaic-tile {
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.wp-mosaic .mosaic-root {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+/* MosaicWindow 외곽 */
+.wp-mosaic .mosaic-window {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 기본 toolbar 래퍼 색 제거 (내부 wp-window-toolbar 사용) */
+.wp-mosaic .mosaic-window-toolbar {
+  background: transparent;
+  box-shadow: none;
+  border-bottom: none;
+  padding: 0;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.wp-mosaic .mosaic-window-title,
+.wp-mosaic .mosaic-window-controls {
+  display: none;
+}
+
+/* 커스텀 toolbar — 기존 widget-header 시각과 동일 */
+.wp-window-toolbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: grab;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.wp-window-toolbar:active {
+  cursor: grabbing;
+}
+
+.wp-window-toolbar::before {
+  content: '●';
+  font-size: 8px;
+  margin-right: 8px;
+  color: var(--text-tertiary);
+  line-height: 1;
+}
+
+.wp-window-toolbar.wp-widget-self::before {
+  color: var(--accent-blue);
+}
+
+.wp-window-toolbar.wp-widget-other::before {
+  color: var(--text-tertiary);
+}
+
+.wp-window-toolbar.wp-widget-final::before {
+  color: var(--status-green);
+}
+
+.wp-window-toolbar.wp-widget-source::before {
+  color: var(--accent-purple, var(--accent-blue));
+}
+
+.wp-widget-title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* splitter */
+.wp-mosaic .mosaic-split {
+  background: transparent;
+  transition: background var(--transition-fast);
+  z-index: 1;
+}
+
+.wp-mosaic .mosaic-split:hover {
+  background: var(--accent-blue-bg);
+}
+
+.wp-mosaic .mosaic-split .mosaic-split-line {
+  background: var(--border-default);
+}
+
+/* drop target 강조 */
+.wp-mosaic .drop-target.drop-target-hover,
+.wp-mosaic .drop-target-hover {
+  background: var(--accent-blue-bg) !important;
+  border: 1px dashed var(--accent-blue) !important;
+}
+
+/* body — 내부 스크롤만 허용, 외부 페이지 스크롤 발생 안 함 */
+.wp-mosaic .mosaic-window-body {
+  background: var(--bg-primary);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+/* Mirror div container for autosend highlight */
+.wp-input-container {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.wp-input-mirror {
+  position: absolute;
+  inset: 0;
+  padding: 10px 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  font-family: var(--font-sans);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: hidden;
+  pointer-events: none;
+  color: transparent;
+  border: 1px solid transparent;
+}
+
+.wp-confirmed-mark {
+  background: rgba(34, 197, 94, 0.2);
+  border-radius: 2px;
+  color: transparent;
+}
+
+.wp-input-container .wp-input {
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.wp-input {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  resize: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.wp-input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.wp-input:focus {
+  border-color: var(--accent-blue);
+}
+
+.wp-readonly {
+  background: var(--bg-tertiary);
+  cursor: default;
+}
+
+.wp-final-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.wp-final-placeholder {
+  color: var(--text-tertiary);
+  text-align: center;
+  padding: 20px 0;
+}
+
+.wp-final-item {
+  white-space: pre-wrap;
+}
+
+.wp-stt-toggle {
+  margin-left: auto;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+.wp-stt-toggle:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.wp-stt-toggle.on {
+  background: #22c55e22;
+  color: #16a34a;
+  border-color: #22c55e66;
+}
+.wp-stt-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wp-video-wrap {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+.wp-video-wrap > .direct-player {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.wp-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* Work Room (턴/자막) */
+.wp-self-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.wp-self-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.wp-turn-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 12px;
+  border: 1px solid var(--border-subtle);
+}
+.wp-turn-badge.mine {
+  background: #22c55e22;
+  color: #16a34a;
+  border-color: #22c55e66;
+  font-weight: 600;
+}
+.wp-turn-badge.idle {
+  opacity: 0.6;
+}
+
+.wp-turn-handoff {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.wp-turn-handoff-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.wp-turn-handoff-btn {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.wp-turn-handoff-btn:hover {
+  background: var(--bg-secondary);
+}
+
+.wp-kick-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.wp-kick-btn {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #f87171;
+  background: #fef2f2;
+  color: #dc2626;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.wp-kick-btn:hover {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
+
+/* 참석자 목록 */
+.wp-participant-list { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: 12px; }
+.wp-pchip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 10px; font-size: 12px; border: 1px solid var(--border-subtle); background: var(--bg-secondary); }
+.wp-pchip.worker { border-color: #22c55e66; background: #22c55e0a; }
+.wp-pchip.me { border-color: var(--accent-blue); }
+.wp-pchip-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.wp-pchip-dot.standby { background: #f59e0b; }
+.wp-pchip-dot.away { background: #94a3b8; }
+.wp-pchip-dot.ready { background: #22c55e; }
+.wp-pchip-name { white-space: nowrap; }
+.wp-pchip-tag { font-size: 10px; padding: 0 4px; border-radius: 4px; }
+.wp-pchip-tag.worker { background: #22c55e22; color: #16a34a; }
+.wp-pchip-tag.admin { background: var(--bg-tertiary); color: var(--text-tertiary); }
+.wp-pchip-tag.spectator { background: #f59e0b22; color: #b45309; }
+
+/* 자기 상태 선택 */
+.wp-status-select { font-size: 11px; border: 1px solid var(--border-subtle); border-radius: 4px; background: var(--bg-primary); color: var(--text-secondary); padding: 0 4px; cursor: pointer; }
+
+/* Other 패널 상태 칩 */
+.wp-other-chip { gap: 4px; }
+.wp-other-status { font-size: 10px; color: var(--text-tertiary); margin-left: 2px; }
+
+/* 다른 속기사 입력 하이라이트 */
+.wp-other-highlight {
+  border: 1.5px solid var(--highlight-color, #3b82f6);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--highlight-color, #3b82f6) 12%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--highlight-color, #3b82f6) 27%, transparent);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.wp-other-input-highlight {
+  background: color-mix(in srgb, var(--highlight-color, #3b82f6) 7%, transparent) !important;
+}
+
+/* 비활성화 */
+.wp-panel-disabled { opacity: 0.5; }
+.wp-input-disabled { background: var(--bg-tertiary); cursor: not-allowed; opacity: 0.6; }
+
+.wp-warning-banner {
+  padding: 8px 16px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 13px;
+  border-bottom: 1px solid #fbbf24;
+}
+

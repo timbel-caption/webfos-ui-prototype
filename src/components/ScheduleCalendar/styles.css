@@ -1,0 +1,79 @@
+.schedule-calendar {
+  --fc-border-color: var(--border);
+  --fc-button-bg-color: var(--bg-tertiary);
+  --fc-button-border-color: var(--border);
+  --fc-button-text-color: var(--text-primary);
+  --fc-button-hover-bg-color: var(--bg-hover);
+  --fc-button-hover-border-color: var(--border-strong);
+  --fc-button-active-bg-color: var(--accent);
+  --fc-button-active-border-color: var(--accent);
+  --fc-today-bg-color: var(--accent-bg);
+  --fc-page-bg-color: var(--bg-primary);
+  --fc-neutral-bg-color: var(--bg-secondary);
+  --fc-list-event-hover-bg-color: var(--bg-hover);
+  --fc-highlight-color: var(--accent-bg);
+  --fc-non-business-color: var(--bg-secondary);
+  --fc-event-border-color: transparent;
+}
+
+.schedule-calendar .fc {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.schedule-calendar .fc-toolbar-title {
+  font-size: 18px !important;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.schedule-calendar .fc-col-header-cell {
+  padding: 8px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  background: var(--bg-secondary);
+}
+
+.schedule-calendar .fc-daygrid-day-number,
+.schedule-calendar .fc-timegrid-axis-cushion {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.schedule-calendar .fc-daygrid-day.fc-day-other .fc-daygrid-day-number {
+  color: var(--text-tertiary);
+}
+
+.schedule-calendar .fc-event {
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.schedule-calendar .fc-button {
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-weight: 500;
+  box-shadow: none !important;
+}
+
+.schedule-calendar .fc-button:focus {
+  box-shadow: none !important;
+}
+
+.schedule-calendar .fc-button-active {
+  color: #fff !important;
+}
+
+.schedule-calendar .fc-scrollgrid {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.schedule-calendar .fc-timegrid-slot {
+  height: 40px;
+}

@@ -1,0 +1,38 @@
+.llm-endpoints-page {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.llm-endpoints-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.llm-endpoints-breadcrumb {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.llm-endpoints-title h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.llm-endpoints-table th,
+.llm-endpoints-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.llm-endpoints-table .btn + .btn {
+  margin-left: 6px;
+}

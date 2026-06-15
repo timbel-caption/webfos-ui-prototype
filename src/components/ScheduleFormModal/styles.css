@@ -1,0 +1,108 @@
+.schedule-form-modal {
+  max-width: 560px;
+}
+
+/* 프로그램 자동 매핑 표시 + 수동 선택 */
+.program-map-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.program-map-badge {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.program-map-badge.matched {
+  color: var(--success, #18a058);
+  font-weight: 600;
+}
+.program-map-badge.none {
+  color: var(--text-tertiary, #999);
+}
+.program-map-select {
+  margin-left: auto;
+  max-width: 240px;
+  font-size: 12px;
+  padding: 4px 6px;
+}
+
+.schedule-form-modal .form-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.schedule-form-modal .form-row .form-field {
+  flex: 1;
+}
+
+/* 종료미정 등 인라인 체크박스: 라벨 옆에 정렬, 체크박스 크기 정상화 */
+.schedule-form-modal .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding-bottom: 8px;
+  margin-bottom: 0;
+}
+
+.schedule-form-modal .checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.schedule-form-modal textarea {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+  resize: vertical;
+}
+
+.schedule-form-modal textarea:focus {
+  border-color: var(--accent);
+}
+
+.schedule-form-modal select {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.schedule-form-modal select:focus {
+  border-color: var(--accent);
+}
+
+.schedule-form-modal input[type="datetime-local"] {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.schedule-form-modal input[type="datetime-local"]:focus {
+  border-color: var(--accent);
+}

@@ -1,0 +1,31 @@
+# client — env-driven Docker Compose
+#
+# 사용:
+#   개발:    docker compose --env-file .env.development up
+#   프로덕션: docker compose --env-file .env.production up -d
+#
+# 빌드 결과(이미지)와 컨테이너 동작은 두 환경이 동일합니다. 차이는 env 변수뿐.
+#
+# 사전 준비: ../infra → ../server 순서로 먼저 띄워야 함.
+
+name: webfos-client
+
+services:
+
+  client:
+    container_name: webfos-client
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${CLIENT_PORT:-30030}:30030"
+    env_file:
+      - ${COMPOSE_ENV_FILE:-.env.production}
+    networks:
+      - webfos-net
+    restart: unless-stopped
+
+networks:
+  webfos-net:
+    name: webfos-net
+    external: true

@@ -1,0 +1,85 @@
+.stt-endpoint-form-modal {
+  max-width: 560px;
+}
+
+.stt-endpoint-form-modal .form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.stt-endpoint-form-modal .form-row .form-field {
+  flex: 1;
+}
+
+.stt-endpoint-form-modal select,
+.stt-endpoint-form-modal input[type="text"],
+.stt-endpoint-form-modal input[type="number"],
+.stt-endpoint-form-modal textarea {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.stt-endpoint-form-modal select:focus,
+.stt-endpoint-form-modal input:focus,
+.stt-endpoint-form-modal textarea:focus {
+  border-color: var(--accent);
+}
+
+.stt-endpoint-form-modal textarea {
+  resize: vertical;
+  min-height: 60px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.stt-endpoint-provider-custom {
+  margin-top: 6px;
+}
+
+.stt-endpoint-advanced {
+  margin: 14px 0 4px;
+  padding: 10px 12px;
+  background: var(--bg-secondary, rgba(127,127,127,0.06));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.stt-endpoint-advanced > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  list-style: none;
+}
+
+.stt-endpoint-advanced > summary::-webkit-details-marker { display: none; }
+
+.stt-endpoint-advanced > summary::before {
+  content: '▸ ';
+  display: inline-block;
+  transition: transform 0.15s;
+}
+
+.stt-endpoint-advanced[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.stt-endpoint-advanced-content {
+  margin-top: 10px;
+}
+
+.stt-endpoint-advanced-hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}

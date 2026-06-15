@@ -1,0 +1,331 @@
+/* 정산 관리 페이지 — 전역 컴포넌트(.btn, .status-badge, .modal-overlay, DataTable)에
+   없는 페이지/모달 고유 스타일만 정의 */
+
+.settlement-mgmt-page {
+  padding: 24px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.settlement-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settlement-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* ---------- 필터 바 ---------- */
+
+.settlement-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.settlement-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settlement-filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.settlement-date-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settlement-date-sep {
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+.settlement-input {
+  padding: 6px 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.settlement-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.settlement-status-tabs {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.settlement-status-tab {
+  padding: 6px 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.settlement-status-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.settlement-status-tab.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- 테이블 셀 ---------- */
+
+.settlement-worker-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settlement-worker-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.settlement-worker-login {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-family: monospace;
+}
+
+.settlement-period {
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.settlement-cell-period {
+  white-space: nowrap;
+}
+
+.settlement-cell-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.settlement-amount {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.settlement-cell-actions {
+  white-space: nowrap;
+}
+
+.settlement-cell-actions .btn {
+  margin-right: 4px;
+}
+
+.settlement-cell-actions .btn:last-child {
+  margin-right: 0;
+}
+
+/* ---------- 상태 배지 ---------- */
+
+.status-badge.settlement-status-draft {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+.status-badge.settlement-status-confirmed {
+  background: var(--accent-bg);
+  color: var(--accent);
+  cursor: default;
+}
+
+.status-badge.settlement-status-paid {
+  background: var(--success-bg);
+  color: var(--success);
+  cursor: default;
+}
+
+.status-badge.settlement-source-scheduled {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+.status-badge.settlement-source-substitute {
+  background: var(--warning-bg);
+  color: var(--warning);
+  cursor: default;
+}
+
+/* ---------- 작은 버튼 ---------- */
+
+.btn.btn-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* ---------- 상세 모달 ---------- */
+
+.settlement-detail-modal {
+  max-width: 960px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.settlement-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.settlement-detail-header .modal-title {
+  margin-bottom: 0;
+}
+
+.settlement-detail-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 24px;
+  padding: 12px 16px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.settlement-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.settlement-summary-label {
+  color: var(--text-tertiary);
+  min-width: 64px;
+}
+
+.settlement-summary-value {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.settlement-items-wrapper {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.settlement-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.settlement-items-table th,
+.settlement-items-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.settlement-items-table thead th {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.settlement-items-table tbody tr:hover td {
+  background: var(--bg-hover);
+}
+
+.settlement-items-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.settlement-items-table .nowrap {
+  white-space: nowrap;
+}
+
+.settlement-items-table tfoot td {
+  background: var(--bg-secondary);
+  font-weight: 600;
+  border-top: 1px solid var(--border-strong, var(--border));
+  border-bottom: none;
+}
+
+.settlement-foot-label {
+  text-align: right;
+  color: var(--text-secondary);
+}
+
+.settlement-items-empty {
+  text-align: center;
+  padding: 32px 12px;
+  color: var(--text-tertiary);
+}
+
+.settlement-loading {
+  padding: 32px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.settlement-empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+.error-banner {
+  background: var(--error-bg);
+  border: 1px solid var(--error);
+  color: var(--error);
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}

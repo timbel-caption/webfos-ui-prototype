@@ -1,0 +1,132 @@
+.prompts-page {
+  padding: 24px;
+  max-width: none;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.prompts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+}
+
+.prompts-breadcrumb {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.prompts-title h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Tab strip */
+.prompts-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.prompts-tab-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.prompts-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.prompts-tab-btn.active {
+  color: var(--accent, #2563eb);
+  border-bottom-color: var(--accent, #2563eb);
+  font-weight: 600;
+}
+
+/* Each tab body */
+.prompts-tab-toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.prompts-role-filter {
+  padding: 6px 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.prompts-table th,
+.prompts-table td,
+.prompt-sets-table th,
+.prompt-sets-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+/* 작업 컬럼: 수정/변경이력/삭제 버튼이 줄바꿈 없이 한 줄로 */
+.prompts-table td:last-child,
+.prompts-table th:last-child,
+.prompt-sets-table td:last-child,
+.prompt-sets-table th:last-child {
+  white-space: nowrap;
+}
+
+.prompts-table .btn + .btn,
+.prompt-sets-table .btn + .btn {
+  margin-left: 6px;
+}
+
+.prompt-default-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--accent, #2563eb);
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.prompt-sets-missing-defaults {
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.prompt-sets-missing-defaults strong {
+  color: #b45309;
+}
+
+.prompt-sets-missing-defaults code {
+  background: rgba(0, 0, 0, 0.08);
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin: 0 2px;
+  font-size: 12px;
+}

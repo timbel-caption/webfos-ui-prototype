@@ -1,0 +1,94 @@
+.uv-schedule-card {
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  transition: box-shadow var(--transition-base);
+}
+
+.uv-schedule-card:hover {
+  background: var(--bg-hover);
+}
+
+.uv-schedule-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.uv-schedule-card-title {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.uv-schedule-card-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+
+.uv-status-scheduled {
+  background: var(--accent-blue-bg);
+  color: var(--accent-blue);
+}
+
+.uv-status-onair {
+  background: var(--status-green-bg);
+  color: var(--status-green);
+}
+
+.uv-status-completed {
+  background: var(--bg-hover);
+  color: var(--text-tertiary);
+}
+
+.uv-schedule-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.uv-schedule-card-channel {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+}
+
+.uv-schedule-card-date,
+.uv-schedule-card-time {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.uv-schedule-card-desc {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.uv-schedule-card-footer {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+  margin-top: 2px;
+}
+
+.uv-schedule-card-workers,
+.uv-schedule-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

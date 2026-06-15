@@ -1,0 +1,187 @@
+.data-table-container {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.data-table-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+/* Column toggle */
+.column-toggle-wrapper {
+  position: relative;
+}
+
+.column-toggle-btn {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.column-toggle-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 4px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  min-width: 180px;
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.column-toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.column-toggle-item:hover {
+  background: var(--bg-hover);
+}
+
+.column-toggle-item input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+/* Table */
+.data-table-wrapper {
+  overflow-x: auto;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  max-width: 100%;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.data-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  background: var(--bg-secondary);
+  position: sticky;
+  top: 0;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.data-table th.sortable {
+  cursor: pointer;
+}
+
+.data-table th.sortable:hover {
+  color: var(--text-primary);
+}
+
+.th-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sort-hint {
+  opacity: 0.3;
+  font-size: 11px;
+}
+
+.data-table th.sortable:hover .sort-hint {
+  opacity: 0.6;
+}
+
+.data-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.data-table tbody tr.selected {
+  background: var(--accent-bg);
+}
+
+.table-empty {
+  text-align: center;
+  padding: 32px 14px;
+  color: var(--text-secondary);
+}
+
+/* Pinned columns (horizontal scroll with sticky left) */
+.data-table-wrapper.has-pinned .data-table {
+  width: auto;
+  min-width: 100%;
+}
+
+.data-table td.pinned,
+.data-table th.pinned {
+  background: var(--bg-primary);
+}
+
+.data-table th.pinned {
+  background: var(--bg-secondary);
+}
+
+.data-table th.is-last-pinned,
+.data-table td.is-last-pinned {
+  box-shadow: 4px 0 8px -2px rgba(0, 0, 0, 0.15);
+}
+
+.data-table tbody tr:hover td.pinned {
+  background: var(--bg-hover);
+}
+
+.data-table tbody tr.selected td.pinned {
+  background: var(--accent-bg);
+}
+
+.data-table tbody tr.row-group td.pinned {
+  background: var(--bg-secondary);
+}
+
+.data-table tbody tr.row-child td.pinned {
+  background: var(--bg-primary);
+}
+
+/* Infinite scroll sentinel */
+.data-table-sentinel {
+  text-align: center;
+  padding: 16px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+/* Pagination */
+.data-table-container .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.data-table-container .page-info {
+  font-size: 14px;
+  color: var(--text-secondary);
+}

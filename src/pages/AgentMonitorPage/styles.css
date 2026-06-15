@@ -1,0 +1,1061 @@
+/* AgentMonitorPanel — WaitingRoomPage 채널 상세 하단에 인라인 embed.
+   WRM 페이지의 Notion 톤 (var(--text-*), var(--bg-*), var(--border)) 과 일관성 있게 작성.
+   다크 모드는 index.css 의 [data-theme="dark"] 토큰으로 자동 적용. */
+
+/* ── Root ── */
+.amp-inline-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.amp-inline-empty {
+  padding: 24px;
+  margin: 16px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+
+/* ── Header (제목 + variant 라벨 + WS 상태) ── */
+.amp-inline-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+.amp-inline-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.amp-inline-variant {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-secondary);
+}
+
+/* WS 연결 상태 표시 */
+.amp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  display: inline-block;
+}
+.amp-dot.amp-status-open       { background: var(--success); }
+.amp-dot.amp-status-connecting { background: var(--warning); animation: amp-blink 1s ease-in-out infinite; }
+.amp-dot.amp-status-error,
+.amp-dot.amp-status-closed     { background: var(--error); }
+.amp-status-text {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+@keyframes amp-blink { 0%, 100% { opacity: 1 } 50% { opacity: 0.4 } }
+
+/* STT 동작 상태 read-only 인디케이터 — WS 상태 dot 과 같은 inline 톤. */
+.amp-stt-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.amp-stt-dot {
+  background: var(--text-tertiary);
+}
+.amp-stt-dot.on {
+  background: var(--success);
+}
+
+/* 현재 적용중인 prompt set 표시 — 헤더의 variant/status 톤과 동일한 inline 텍스트.
+   별도 박스 없이 좌측 헤더 흐름에 자연 합류. */
+.amp-prompt-set-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.amp-prompt-set-label {
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+.amp-prompt-set-name {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.amp-prompt-set-name.is-default {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.amp-prompt-set-sep {
+  color: var(--text-tertiary);
+  margin: 0 4px;
+}
+.amp-prompt-set-schedule {
+  color: var(--text-secondary);
+}
+
+/* ── 본문 outer grid: [LLM stack (240px)] [tabs 영역 (1fr)] ── */
+.amp-inline-main {
+  display: grid;
+  /* 5개 에이전트 카드 영역을 더 넓게 — 240px → 360px. 우측 탭 영역은 1fr 로 잔여 폭 흡수. */
+  grid-template-columns: 360px 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* ── LLM 컴팩트 카드 — 좌측 수직 stack (기본 1줄, 클릭 펼침) ── */
+.amp-inline-llm-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.amp-llm-compact {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.12s;
+}
+.amp-llm-compact:hover { border-color: var(--border-strong); }
+.amp-llm-compact-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+}
+.amp-llm-compact-head:hover { background: var(--bg-hover); }
+.amp-llm-compact-title {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.amp-llm-compact-caret {
+  font-size: 9px;
+  color: var(--text-tertiary);
+  transition: transform 0.15s;
+}
+.amp-llm-compact.open .amp-llm-compact-caret { transform: rotate(90deg); }
+.amp-llm-compact-detail {
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.amp-llm-compact-detail .reason {
+  font-size: 12px;
+  color: var(--text-primary);
+  word-break: break-word;
+  line-height: 1.5;
+}
+.amp-llm-compact-detail .meta {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* LLM 결과 배지 — Notion 톤 (success/warning/error/tertiary) */
+.amp-llm-badge {
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+.amp-llm-badge.true    { background: var(--success-bg); color: var(--success); }
+.amp-llm-badge.false   { background: var(--warning-bg); color: var(--warning); }
+.amp-llm-badge.error   { background: var(--error-bg);   color: var(--error); }
+.amp-llm-badge.unknown { background: var(--bg-tertiary); color: var(--text-tertiary); }
+
+/* 외부 토글 OFF 라벨 — breaking_news_enabled=false 일 때 카드 헤더에 표시 */
+.amp-llm-disabled-label {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+/* OFF 상태일 때 카드 전체를 dim 처리 — 헤더/디테일 모두 톤다운 */
+.amp-llm-compact.disabled {
+  opacity: 0.55;
+  filter: saturate(0.6);
+}
+.amp-llm-compact.disabled .amp-llm-compact-head {
+  cursor: pointer;
+}
+
+/* "확정 상태(consensus)" 아이콘 — raw 배지 옆에 위치. 한 글자 (✓ / ✗ / ! / ? / ·) 만 노출.
+   상세 (누적 분수, 확정 시각) 는 title tooltip 으로만 보여줌. */
+.amp-llm-consensus-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  background: transparent;
+  color: var(--text-tertiary);
+  border: 1px solid var(--bg-tertiary);
+  flex-shrink: 0;
+  margin-left: 4px;
+  cursor: help;
+  user-select: none;
+}
+.amp-llm-consensus-badge.true    { color: var(--success); border-color: var(--success); }
+.amp-llm-consensus-badge.false   { color: var(--warning); border-color: var(--warning); }
+.amp-llm-consensus-badge.error   { color: var(--error);   border-color: var(--error); }
+.amp-llm-consensus-badge.unknown { color: var(--text-tertiary); border-color: var(--bg-tertiary); }
+
+/* ── 탭 패널 2-column ── */
+.amp-inline-tabs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  height: 320px;
+  min-width: 0;
+}
+.amp-inline-tabs-row > .amp-cell {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.amp-cell {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* ── 탭 헤더 ── */
+.amp-tabs {
+  display: flex;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.amp-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
+}
+.amp-tab-btn:hover { color: var(--text-primary); background: var(--bg-hover); }
+.amp-tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  background: var(--bg-primary);
+  font-weight: 600;
+}
+.amp-tab-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ── 리스트 공통 ── */
+.amp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+}
+.amp-list li {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.amp-list li:last-child { border-bottom: 0; }
+.amp-list-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+/* ── 이벤트 로그 ── */
+.amp-event-time {
+  color: var(--text-tertiary);
+  min-width: 70px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.amp-event-kind {
+  display: inline-block;
+  min-width: 28px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+.amp-event-kind.kind-r   { background: var(--accent-bg);  color: var(--accent); }
+.amp-event-kind.kind-b   { background: var(--success-bg); color: var(--success); }
+.amp-event-kind.kind-c   { background: var(--purple-bg);  color: var(--purple); }
+.amp-event-kind.kind-dia { background: var(--warning-bg); color: var(--warning); }
+.amp-event-meta {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  min-width: 60px;
+}
+.amp-event-text {
+  flex: 1;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* ── 문장 목록 ── */
+.amp-sentence-time {
+  color: var(--text-tertiary);
+  min-width: 70px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.amp-sentence-speaker {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 500;
+}
+.amp-sentence-delta {
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.amp-sentence-text {
+  flex: 1;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* ── 교정 목록 ── */
+.amp-correction { padding: 8px 12px; }
+.amp-correction.has-error { background: var(--error-bg); }
+.amp-correction-time {
+  color: var(--text-tertiary);
+  min-width: 70px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.amp-correction-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.amp-correction-original {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  word-break: break-word;
+}
+.amp-correction-corrected {
+  color: var(--text-primary);
+  word-break: break-word;
+}
+.amp-correction-error { color: var(--error); font-size: 11px; }
+.amp-correction-reason {
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-style: italic;
+}
+.amp-correction-elapsed {
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 장애 이력 ── */
+.amp-fault-row.active { background: var(--error-bg); }
+.amp-fault-row.cleared { opacity: 0.7; }
+.amp-fault-time {
+  color: var(--text-tertiary);
+  min-width: 70px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.amp-fault-status {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+}
+.amp-fault-row.active .amp-fault-status { background: var(--error-bg); color: var(--error); }
+.amp-fault-row.cleared .amp-fault-status { background: var(--bg-tertiary); color: var(--text-tertiary); }
+.amp-fault-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.amp-fault-duration {
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.amp-fault-msg {
+  flex: 1;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  word-break: break-word;
+}
+.amp-level-error { color: var(--error); }
+.amp-level-warn { color: var(--warning); }
+.amp-level-info { color: var(--accent); }
+
+/* ── 자막 Preview textarea ── */
+.amp-preview-textarea {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  resize: none;
+  padding: 10px 12px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+}
+.amp-preview-textarea::placeholder { color: var(--text-tertiary); }
+
+/* ── 실시간 partial/final ── */
+.amp-rt-partial {
+  margin: 8px;
+  padding: 10px 12px;
+  min-height: 42px;
+  border: 1px dashed var(--accent);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.amp-rt-empty { color: var(--text-tertiary); font-style: italic; }
+
+/* ── 판별 히스토리 ── */
+.amp-history-row { padding: 6px 12px; }
+.amp-history-time {
+  color: var(--text-tertiary);
+  min-width: 70px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.amp-history-service {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+}
+.service-category          { background: var(--accent-bg);  color: var(--accent); }
+.service-subtitle          { background: var(--purple-bg);  color: var(--purple); }
+.service-caption_broadcast { background: var(--warning-bg); color: var(--warning); }
+.service-breaking_news     { background: var(--error-bg);   color: var(--error); }
+.amp-history-text {
+  flex: 1;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+.amp-history-row.amp-history-true  .amp-history-text { color: var(--success); }
+.amp-history-row.amp-history-false .amp-history-text { color: var(--warning); }
+.amp-history-row.amp-history-error .amp-history-text { color: var(--error); }
+.amp-history-row.amp-history-skip  .amp-history-text { color: var(--text-tertiary); font-style: italic; }
+.amp-history-elapsed {
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 이미지 처리 ── */
+.amp-image-row { padding: 6px 12px; }
+.amp-image-time {
+  color: var(--text-tertiary);
+  min-width: 70px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.amp-image-service {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+}
+.amp-image-res {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.amp-image-size {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
+/* ── 클릭 가능 row ── */
+.amp-row-clickable {
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.amp-row-clickable:hover { background: var(--bg-hover); }
+
+/* ── Detail modal (판별 히스토리 / 이미지 처리 row 클릭 시) ── */
+.amp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.amp-modal {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  max-width: 920px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.amp-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+.amp-modal-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.amp-modal-close {
+  background: transparent;
+  border: 0;
+  color: var(--text-secondary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.amp-modal-close:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+.amp-modal-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.4fr) minmax(260px, 1fr);
+  gap: 16px;
+  padding: 16px;
+  overflow: auto;
+  min-height: 0;
+}
+@media (max-width: 760px) {
+  .amp-modal-body { grid-template-columns: 1fr; }
+}
+
+.amp-modal-image {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.amp-modal-image img {
+  max-width: 100%;
+  max-height: 60vh;
+  display: block;
+  object-fit: contain;
+}
+.amp-modal-image-empty {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.amp-modal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.amp-modal-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.amp-modal-row:last-child { border-bottom: 0; }
+.amp-modal-row .k {
+  flex: 0 0 80px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.amp-modal-row .v {
+  flex: 1;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+.amp-modal-row .v.reason {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.amp-modal-row-block {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.amp-modal-row-block .k { flex-basis: auto; }
+
+/* ── 반응형 ── */
+@media (max-width: 1100px) {
+  /* outer 도 stack — LLM 위, 탭 아래 */
+  .amp-inline-main {
+    grid-template-columns: 1fr;
+  }
+  .amp-inline-tabs-row {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .amp-inline-tabs-row > .amp-cell { height: 240px; }
+}
+
+/* === LLM 카드 헤더 우측 톱니 — [프롬프트 설정] 진입점 ===
+   기존 .amp-llm-compact-head 가 width:100% 인 펼침 토글 버튼이라 sibling 으로
+   톱니를 두기 위해 row wrapper 를 추가. 톱니는 ghost icon button. */
+.amp-llm-compact-head-row {
+  display: flex;
+  align-items: stretch;
+}
+.amp-llm-compact-head-row > .amp-llm-compact-head { flex: 1; min-width: 0; }
+.amp-llm-prompt-btn {
+  flex-shrink: 0;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--border);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 0 10px;
+  font-size: 14px;
+  line-height: 1;
+  transition: background 0.12s, color 0.12s;
+}
+.amp-llm-prompt-btn:hover {
+  background: var(--bg-hover);
+  color: var(--accent, var(--text-primary));
+}
+
+/* 파이프라인 단계 ON/OFF 토글 pill (카드 헤더) */
+.amp-stage-toggle {
+  flex-shrink: 0;
+  align-self: center;
+  margin: 0 4px;
+  min-width: 34px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: background 0.12s, color 0.12s, border-color 0.12s, opacity 0.12s;
+}
+.amp-stage-toggle.on {
+  background: var(--accent, #2f9e44);
+  border-color: var(--accent, #2f9e44);
+  color: #fff;
+}
+.amp-stage-toggle.off {
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+}
+.amp-stage-toggle:hover:not(:disabled) { filter: brightness(1.08); }
+.amp-stage-toggle:disabled { cursor: default; opacity: 0.5; }
+
+/* === 프롬프트 편집 modal === */
+.amp-prompt-modal {
+  max-width: 880px;
+  width: 100%;
+}
+.amp-prompt-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+  padding: 0 12px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.amp-prompt-tab-btn {
+  background: transparent;
+  border: 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.12s, border-color 0.12s;
+}
+.amp-prompt-tab-btn:hover { color: var(--text-primary); }
+.amp-prompt-tab-btn.active {
+  color: var(--accent, var(--text-primary));
+  border-bottom-color: var(--accent, var(--text-primary));
+  font-weight: 600;
+}
+
+.amp-prompt-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  overflow: auto;
+  min-height: 0;
+}
+.amp-prompt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.amp-prompt-field-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-tertiary);
+}
+.amp-prompt-textarea {
+  min-height: 160px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.12s;
+}
+.amp-prompt-textarea:focus { border-color: var(--accent, var(--border-strong)); }
+.amp-prompt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+.amp-prompt-saved-msg {
+  font-size: 12px;
+  color: #16a34a;
+  margin-right: auto;
+}
+.amp-prompt-save-btn {
+  padding: 8px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--accent, #2563eb);
+  background: var(--accent, #2563eb);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.12s;
+}
+.amp-prompt-save-btn:hover:not(:disabled) { opacity: 0.9; }
+.amp-prompt-save-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.amp-prompt-advanced {
+  margin: 4px 16px 0;
+  padding: 10px 12px;
+  background: rgba(127, 127, 127, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.amp-prompt-advanced > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+}
+.amp-prompt-advanced[open] > summary {
+  margin-bottom: 8px;
+}
+.amp-prompt-advanced-hint {
+  margin: 4px 0 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.amp-prompt-subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.amp-prompt-name {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.amp-prompt-param-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.amp-prompt-param-row > .amp-prompt-param-field { flex: 1; }
+.amp-prompt-param-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.amp-prompt-param-field > span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.amp-prompt-param-field input,
+.amp-prompt-param-field select,
+.amp-prompt-param-field textarea {
+  padding: 6px 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  width: 100%;
+}
+.amp-prompt-param-field textarea {
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.amp-prompt-loading,
+.amp-prompt-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+.amp-prompt-error {
+  margin: 12px 16px 0;
+  padding: 8px 12px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* 기본 prompt 편집 시 경고 — amber 톤 (속보 토글과 동일 의미) */
+.amp-prompt-default-warning {
+  margin: 12px 16px 0;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(245, 158, 11, 0.10);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 4px;
+  color: #92400e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.amp-prompt-default-warning-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: -1px;
+}
+.amp-prompt-default-warning strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #b45309;
+}
+.amp-prompt-default-warning b {
+  color: #92400e;
+}
+
+.amp-prompt-history {
+  padding: 12px 16px;
+  overflow: auto;
+  min-height: 0;
+}
+.amp-prompt-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.amp-prompt-history-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-primary);
+}
+.amp-prompt-history-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+}
+.amp-prompt-history-ts { color: var(--text-primary); font-weight: 500; }
+.amp-prompt-history-field {
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+.amp-prompt-history-field.field-system { background: rgba(59, 130, 246, 0.12); color: #2563eb; }
+.amp-prompt-history-field.field-user   { background: rgba(139, 92, 246, 0.12); color: #7c3aed; }
+.amp-prompt-history-who    { color: var(--text-tertiary); }
+.amp-prompt-history-source { color: var(--text-tertiary); font-style: italic; }
+
+.amp-prompt-history-diff summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding: 2px 0;
+}
+.amp-prompt-history-diff summary:hover { color: var(--text-primary); }
+.amp-prompt-diff-block { margin-top: 6px; }
+.amp-prompt-diff-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 2px;
+}
+.amp-prompt-diff-before,
+.amp-prompt-diff-after {
+  max-height: 160px;
+  overflow: auto;
+  margin: 0;
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+.amp-prompt-diff-before { background: rgba(239, 68, 68, 0.05); color: #b91c1c; }
+.amp-prompt-diff-after  { background: rgba(34, 197, 94, 0.05); color: #15803d; }
+
+.amp-prompt-history-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.amp-prompt-history-restore-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.amp-prompt-history-restore-btn:hover {
+  border-color: var(--accent, var(--border-strong));
+  color: var(--accent, var(--text-primary));
+}

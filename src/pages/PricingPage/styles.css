@@ -1,0 +1,322 @@
+.pricing-page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pricing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pricing-breadcrumb {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.pricing-title h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.pricing-section {
+  margin-bottom: 32px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pricing-table-wrapper {
+  overflow-x: auto;
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.pricing-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  background: var(--bg-secondary);
+  position: sticky;
+  top: 0;
+}
+
+.pricing-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.empty-cell {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 24px 14px;
+}
+
+.cell-desc {
+  color: var(--text-secondary);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge.active {
+  background: var(--success-bg, rgba(34,197,94,0.1));
+  color: var(--success, #22c55e);
+}
+
+.status-badge.inactive {
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+}
+
+.pricing-page .btn-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+  margin-right: 4px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.pricing-page .btn-sm:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.pricing-page .btn-sm.btn-danger {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.pricing-page .btn-sm.btn-danger:hover {
+  background: var(--error);
+  color: white;
+}
+
+
+.rate-input {
+  width: 100px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 14px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.rate-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.rate-unit {
+  margin-left: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.expand-icon {
+  display: flex;
+  transition: transform 0.2s;
+  color: var(--text-secondary);
+}
+
+.expand-icon.expanded {
+  transform: rotate(90deg);
+}
+
+.children-count {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* 등급별 단가 아코디언 */
+.pricing-rate-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pricing-rate-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pricing-rate-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  user-select: none;
+  transition: background-color 0.15s;
+}
+
+.pricing-rate-card-header:hover {
+  background: var(--bg-hover);
+}
+
+.pricing-rate-card-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pricing-rate-label {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.pricing-rate-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pricing-rate-children {
+  border-top: 1px solid var(--border);
+}
+
+.pricing-rate-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pricing-rate-table th,
+.pricing-rate-table td {
+  padding: 8px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.pricing-rate-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  background: var(--bg-secondary);
+}
+
+.pricing-rate-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.pricing-rate-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 저장 버튼 개선 */
+.pricing-page .btn-save {
+  padding: 6px 14px;
+  font-size: 13px;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.pricing-page .btn-save:hover {
+  opacity: 0.85;
+}
+
+.pricing-page .btn-save:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 시간대 할증 바 그래프 */
+.surcharge-bar-chart {
+  position: relative;
+  height: 60px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.surcharge-bar {
+  position: absolute;
+  top: 4px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.surcharge-bar-label {
+  color: white;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.surcharge-bar-ticks {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+}
+
+.surcharge-bar-tick {
+  position: absolute;
+  bottom: 2px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  border-left: 1px solid var(--border);
+  padding-left: 3px;
+  height: 20px;
+  display: flex;
+  align-items: flex-end;
+}

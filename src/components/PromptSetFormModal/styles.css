@@ -1,0 +1,56 @@
+.prompt-set-form-modal {
+  max-width: 480px;
+}
+
+.prompt-set-form-modal input[type="text"],
+.prompt-set-form-modal textarea {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.prompt-set-form-modal input:focus,
+.prompt-set-form-modal textarea:focus {
+  border-color: var(--accent);
+}
+
+.prompt-set-form-modal textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.prompt-set-default-field {
+  padding: 8px 10px;
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 4px;
+}
+
+.prompt-set-default-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.prompt-set-default-label input[type="checkbox"] {
+  width: auto !important;
+  margin: 0;
+}
+
+.prompt-set-default-hint {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding-left: 24px;
+}

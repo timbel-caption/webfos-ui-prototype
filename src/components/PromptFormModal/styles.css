@@ -1,0 +1,134 @@
+.prompt-form-modal {
+  max-width: 620px;
+  position: relative;
+}
+
+.prompt-form-modal .form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.prompt-form-modal .form-row .form-field {
+  flex: 1;
+}
+
+.prompt-form-modal select,
+.prompt-form-modal input[type="text"],
+.prompt-form-modal input[type="number"],
+.prompt-form-modal textarea {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.prompt-form-modal select:focus,
+.prompt-form-modal input:focus,
+.prompt-form-modal textarea:focus {
+  border-color: var(--accent);
+}
+
+.prompt-form-modal textarea {
+  resize: vertical;
+  min-height: 60px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.prompt-form-advanced {
+  margin: 14px 0 4px;
+  padding: 10px 12px;
+  background: var(--bg-secondary, rgba(127, 127, 127, 0.06));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.prompt-form-advanced > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  list-style: none;
+}
+.prompt-form-advanced > summary::-webkit-details-marker { display: none; }
+.prompt-form-advanced > summary::before {
+  content: '▸ ';
+  display: inline-block;
+  transition: transform 0.15s;
+}
+.prompt-form-advanced[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+/* 펼쳤을 때: 모달 우측 side-panel 로 빠짐 (모달 본체는 그대로) */
+.prompt-form-advanced[open] > .prompt-form-advanced-content {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 16px);
+  width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 16px 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+/* 좁은 뷰포트에서는 side-panel 이 잘리지 않게 in-flow 폴백 */
+@media (max-width: 1100px) {
+  .prompt-form-advanced[open] > .prompt-form-advanced-content {
+    position: static;
+    width: auto;
+    max-height: none;
+    padding: 0;
+    margin-top: 10px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+.prompt-form-advanced-hint {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.prompt-form-default-field {
+  padding: 8px 10px;
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 4px;
+}
+
+.prompt-form-default-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.prompt-form-default-label input[type="checkbox"] {
+  width: auto !important;
+  margin: 0;
+}
+
+.prompt-form-default-hint {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding-left: 24px;
+}

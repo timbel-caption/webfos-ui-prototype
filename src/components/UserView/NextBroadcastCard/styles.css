@@ -1,0 +1,271 @@
+.next-broadcast-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.next-broadcast-card.is-airing {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px var(--accent-blue-bg);
+}
+
+.nb-top {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  flex: 1;
+}
+
+.nb-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nb-label {
+  margin-bottom: 4px;
+}
+
+.nb-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.nb-badge-airing {
+  background: var(--accent-blue);
+  color: var(--text-inverse);
+  animation: nb-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes nb-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.nb-program {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nb-channel {
+  font-size: 13px;
+  color: var(--accent-blue);
+  font-weight: 500;
+}
+
+.nb-time-row {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.nb-sep {
+  color: var(--text-tertiary);
+}
+
+.nb-time {
+  font-weight: 500;
+}
+
+/* Countdown block */
+.nb-countdown-block {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  min-width: 200px;
+}
+
+.nb-countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.nb-cd-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  padding: 0 2px;
+}
+
+.nb-cd-value.nb-cd-imminent {
+  color: var(--accent-blue);
+}
+
+.nb-cd-unit {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin: 0 4px 0 1px;
+}
+
+.nb-airing-text,
+.nb-ended-text {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nb-airing-text {
+  color: var(--accent-blue);
+}
+
+.nb-ended-text {
+  color: var(--text-tertiary);
+}
+
+.nb-enter-btn {
+  padding: 8px 18px;
+  background: var(--accent-blue);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.05s;
+}
+
+.nb-enter-btn:hover {
+  filter: brightness(1.08);
+}
+
+.nb-enter-btn:active {
+  transform: translateY(1px);
+}
+
+.nb-enter-btn.is-airing {
+  background: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--accent-blue-bg);
+}
+
+/* Empty state */
+.next-broadcast-empty {
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+}
+
+.nb-empty-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nb-empty-icon {
+  font-size: 28px;
+  opacity: 0.7;
+}
+
+.nb-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nb-empty-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* Following — 카드 하단 작은 폰트로 "다음 예정" 표시 */
+.nb-following {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-default);
+  font-size: 12px;
+  min-width: 0;
+}
+
+.nb-following-label {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.nb-following-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nb-following-time {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.nb-following-channel {
+  color: var(--accent-blue);
+  font-weight: 500;
+}
+
+.nb-following-program {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.nb-following-sep {
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 768px) {
+  .nb-top {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nb-countdown-block {
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .nb-following {
+    flex-wrap: wrap;
+  }
+
+  .nb-following-meta {
+    white-space: normal;
+  }
+}
